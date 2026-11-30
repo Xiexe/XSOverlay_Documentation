@@ -36,14 +36,15 @@ article:has(.meta) h2 {
   border-radius: 0.75rem;
 }
 
-/* The card a link's #hash points at; see components/use-target-card-highlight.ts. */
+/* The card a link's #hash points at; see components/use-target-card-highlight.ts.
+   The border stays while the card is the target; the glow flashes once on arrival. */
 .reference-card--targeted {
+  border-color: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45%);
   animation: reference-card-flash 2s ease-out;
 }
 
 @keyframes reference-card-flash {
   0%, 30% {
-    border-color: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45%);
     box-shadow: 0 0 0 3px hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.3);
   }
 }

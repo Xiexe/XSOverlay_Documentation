@@ -3,19 +3,19 @@ import { useRouter } from 'next/router'
 
 const HIGHLIGHT_CLASS = 'reference-card--targeted'
 
-// Flashes the reference card that contains the element named by the URL hash,
+// Marks the reference card that contains the element named by the URL hash,
 // so a shared link like /settings/overlays#curved-overlays shows where to look.
 // Runs on load and on client-side navigation, where CSS :target doesn't update.
 function highlightTargetCard() {
+  document.querySelectorAll(`.${HIGHLIGHT_CLASS}`).forEach(card => card.classList.remove(HIGHLIGHT_CLASS))
+
   const id = decodeURIComponent(window.location.hash.slice(1))
   if (!id) return
-  const card = document.getElementById(id)?.closest('.reference-card')
+  const card = document.getElementById(id)?.closest<HTMLElement>('.reference-card')
   if (!card) return
 
-  card.classList.remove(HIGHLIGHT_CLASS)
-  void (card as HTMLElement).offsetWidth // restart the animation when the same link is followed again
+  void card.offsetWidth // restart the flash when the same link is followed again
   card.classList.add(HIGHLIGHT_CLASS)
-  card.addEventListener('animationend', () => card.classList.remove(HIGHLIGHT_CLASS), { once: true })
 }
 
 export function useTargetCardHighlight() {
