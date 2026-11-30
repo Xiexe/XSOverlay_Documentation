@@ -48,6 +48,11 @@ article:has(.meta) h2 {
   }
 }
 
+/* Scroll the whole card into view below the navbar, not just its heading. */
+.reference-card .subheading-anchor {
+  scroll-margin-top: 2.5rem;
+}
+
 /* Following a link focuses the heading's # permalink; the card flash already marks the target. */
 .reference-card .subheading-anchor:target {
   box-shadow: none;
