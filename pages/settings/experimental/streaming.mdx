@@ -1,0 +1,125 @@
+---
+title: Streaming
+---
+
+import streamingHostImage from '../../../img/StreamingHost.png'
+import sourceBarImage from '../../../img/ui/streaming-source-bar-annotated.png'
+import sourcePickerImage from '../../../img/ui/streaming-source-picker-annotated.png'
+import overlaySettingsImage from '../../../img/ui/streaming-overlay-settings-annotated.png'
+import { Callout } from 'nextra/components'
+import { StreamingDiagram } from '../../../components/streaming-diagram'
+
+# Streaming <Beta />
+
+Stream your Windows desktop and application windows to XSOverlay on your Steam Frame.
+
+<Callout type="info">
+Streaming is only available on XSOverlay's beta branch. In Steam, right-click **XSOverlay**, select **Properties → Betas**, and choose the beta branch. Features and steps on this page may change.
+</Callout>
+
+## How It Works
+
+<StreamingDiagram />
+
+Overlays usually get flattened into the same video stream as your game, competing for the same bandwidth and losing detail.
+
+XSOverlay does it differently. The Streaming Host sends your desktop and app windows straight to XSOverlay on the Steam Frame. Each PC does its own encoding, so you can bring in windows from one PC or several at once, while Steam Link sticks to your game.
+
+## Connectivity
+
+<Screenshot image={streamingHostImage} divisor={1} alt="XSOverlay Streaming Host pairing window" />
+
+### Pair Your PC
+
+1. On your PC, right-click **XSOverlay** in your Steam library and select **Manage → Browse local files**.
+2. Open the **XSOverlay Streaming Host** folder and run **XSOverlay Streaming Host.exe**.
+3. On your Steam Frame, open XSOverlay and go to **Settings → Experimental**.
+4. Select **Add Remote PC**. XSOverlay shows a six-digit pairing code.
+5. In the Streaming Host on your PC, enter the code and click **Connect**.
+
+## Selecting a Display or Window
+
+The top of each overlay's [settings](/getting-started/overlays) shows what the overlay is displaying and where it comes from.
+
+<Screenshot image={sourceBarImage} divisor={2} alt="Current source in an overlay's settings" />
+
+| Part | What it shows |
+| --- | --- |
+| App icon | The icon of the app or display the overlay is showing. |
+| Source title | The app or display name, with the window's title below it. |
+| Host | Where the source comes from: **This Frame** for the headset, or the name of the PC streaming it. |
+| Signal | Connection strength to that PC. Green is strong; yellow is weaker. |
+| Source list | Opens the list of every display and window you can show. |
+| Overlay settings | Opens the overlay's [settings](/getting-started/overlays), such as Pin, Anchor, Brightness and FPS. |
+
+## Source List
+
+The source list combines displays and windows from the Steam Frame and every paired PC.
+
+<Screenshot image={sourcePickerImage} divisor={2} alt="Expanded source list with displays and windows from several hosts" />
+
+| Part | What it shows |
+| --- | --- |
+| Host filter | Narrows the list. **All** shows every host, **This Frame** only the headset, and a PC's name only that PC. |
+| Display number | The monitor's number on its own host, so two hosts can each have a Display 1. |
+| Resolution | The monitor's size and refresh rate or role, to tell similar monitors apart. |
+| Selected | The highlighted entry is the current source. Select any other entry to switch to it right away. |
+
+## Overlay Settings
+
+Select **Overlay settings** to open the overlay's settings below the current source.
+
+<Screenshot image={overlaySettingsImage} divisor={2} alt="Overlay settings" />
+
+### Capture
+
+The display or window this overlay shows. See [Selecting a Display or Window](#selecting-a-display-or-window).
+
+### Pin
+<SettingMeta default="Off" />
+
+Keeps the overlay visible when [Layout Mode](/getting-started/layout-mode) is closed.
+
+### Auto Hide
+<SettingMeta default="Off" />
+
+Hides the overlay when you look away from it, based on the [Overlay Clip Angle](/settings/overlays#overlay-clip-angle), similar to the wrist overlay.
+
+### Lock
+<SettingMeta default="Off" />
+
+Prevents all interaction with the overlay, including grabbing and clicking.
+
+### Block Input
+<SettingMeta default="Off" />
+
+Prevents mouse input on the overlay.
+
+### Anchor
+<SettingMeta default="World" />
+
+What the overlay is attached to.
+
+- **World**: stays in place in your play space.
+- **HMD**: follows your head.
+- **Left** / **Right**: follows that controller.
+
+### Brightness
+<SettingMeta default="100%" range="0% – 100%" />
+
+How bright the overlay is.
+
+### Opacity
+<SettingMeta default="100%" range="0% – 100%" />
+
+The overlay's opacity.
+
+### Max FPS
+<SettingMeta default="60 FPS" range="1 FPS – 144 FPS" />
+
+The frame rate the overlay updates at while active.
+
+### Min FPS
+<SettingMeta default="60 FPS" range="1 FPS – 144 FPS" />
+
+The frame rate the overlay updates at while inactive.
