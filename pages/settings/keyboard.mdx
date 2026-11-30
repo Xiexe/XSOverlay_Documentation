@@ -50,6 +50,12 @@ The sound pack used for typing sounds. See [Keyboard Sound Packs](/Developer/Sou
 
 The microphone used for speech to text.
 
+{/* Beta only: not in the stable settings schema yet, so it lives in Microphone's prose to survive settings:sync. */}
+### Speech Processing <Beta /> [#speech-processing]
+<SettingMeta default="CPU" options="CPU, GPU" />
+
+Runs speech to text on your CPU or GPU.
+
 {/* setting: PreloadWhisperModel */}
 ### Preload Speech Model
 <SettingMeta default="On" />

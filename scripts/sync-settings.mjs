@@ -266,8 +266,17 @@ for (const page of pages) {
     fs.writeFileSync(page.file, renderPage(page, readExisting(page.file), report));
 }
 
-const meta = Object.fromEntries(globalPages.map(page => [page.slug, page.title]));
-fs.writeFileSync(path.join(settingsDir, '_meta.json'), JSON.stringify(meta, null, 2) + '\n');
+// Hand-written pages (such as beta-only ones) keep their place after the page they followed.
+const metaFile = path.join(settingsDir, '_meta.json');
+const previousMeta = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')) : {};
+const metaEntries = globalPages.map(page => [page.slug, page.title]);
+let insertAt = 0;
+for (const [slug, title] of Object.entries(previousMeta)) {
+    const generated = metaEntries.findIndex(([key]) => key === slug);
+    if (generated !== -1) insertAt = generated + 1;
+    else metaEntries.splice(insertAt++, 0, [slug, title]);
+}
+fs.writeFileSync(metaFile, JSON.stringify(Object.fromEntries(metaEntries), null, 2) + '\n');
 
 console.log(`Synced ${pages.length} pages from ${installPath}`);
 if (report.undocumented.length) {
