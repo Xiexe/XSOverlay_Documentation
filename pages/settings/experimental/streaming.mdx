@@ -2,10 +2,11 @@
 title: Streaming
 ---
 
-import streamingHostImage from '../../../img/StreamingHost.png'
+import hostPairImage from '../../../img/ui/streaming-host-pair.png'
+import hostPairedImage from '../../../img/ui/streaming-host-paired-annotated.png'
 import sourceBarImage from '../../../img/ui/streaming-source-bar-annotated.png'
 import sourcePickerImage from '../../../img/ui/streaming-source-picker-annotated.png'
-import overlaySettingsImage from '../../../img/ui/streaming-overlay-settings-annotated.png'
+import overlaySettingsImage from '../../../img/ui/streaming-overlay-settings.png'
 import { Callout } from 'nextra/components'
 import { StreamingDiagram } from '../../../components/streaming-diagram'
 
@@ -27,55 +28,68 @@ XSOverlay does it differently. The Streaming Host sends your desktop and app win
 
 ## Connectivity
 
-<Screenshot image={streamingHostImage} divisor={1} alt="XSOverlay Streaming Host pairing window" />
+<Screenshot image={hostPairImage} alt="XSOverlay Streaming Host pairing window" />
 
 ### Pair Your PC
 
 1. On your PC, right-click **XSOverlay** in your Steam library and select **Manage → Browse local files**.
-2. Open the **XSOverlay Streaming Host** folder and run **XSOverlay Streaming Host.exe**.
-3. On your Steam Frame, open XSOverlay and go to **Settings → Experimental**.
-4. Select **Add Remote PC**. XSOverlay shows a six-digit pairing code.
+2. Open the **XSOverlay Streaming Host** folder and run **XSOverlay Streaming Host.exe**. The **Pair with Headset** window opens.
+3. On your Steam Frame, open XSOverlay and go to **Settings → Experimental → Remote PC**.
+4. Select **Pair Remote PC**. XSOverlay shows a six-digit pairing code for two minutes.
 5. In the Streaming Host on your PC, enter the code and click **Connect**.
 
-Repeat these steps on each PC you want to add. There's no limit to how many PCs you can pair.
+Your PC and Steam Frame must be on the same local network. Repeat these steps on each PC you want to add. There's no limit to how many PCs you can pair, but each PC connects to one headset at a time.
+
+## Streaming Host Settings
+
+Once paired, the Streaming Host shows your headset and its connection quality.
+
+<Screenshot image={hostPairedImage} alt="Streaming Host paired with a Steam Frame" />
+
+| Setting | What it does |
+| --- | --- |
+| Disconnect | Unpairs the headset. To unpair from the Steam Frame instead, select the **X** next to the PC under **Remote PC**. |
+| Max Bitrate | Total video bitrate shared by every stream from this PC. Default 40 Mbps. |
+| Encoding quality | **Performance**, **Balanced** (default) or **Quality**. |
+| Resolution scale | Lowers the resolution sent to the headset: 100%, 75%, 50% or 25%. |
+| Stream audio | Sends a window's app sound, or a display's system sound. Off by default. |
+| Audio quality | 64, 96 or 160 kbps stereo. |
+| Allow administrator permissions | Lets the Streaming Host control windows running as administrator. The Streaming Host restarts and Windows asks for permission. |
+
+Closing the window keeps the Streaming Host running in the Windows tray. Right-click the tray icon and select **Exit** to stop it.
 
 ## Selecting a Display or Window
 
-The top of each overlay's [settings](/getting-started/overlays) shows what the overlay is displaying and where it comes from.
+Each overlay's toolbar in [Layout Mode](/getting-started/layout-mode) shows what the overlay is displaying and where it comes from.
 
-<Screenshot image={sourceBarImage} divisor={2} alt="Current source in an overlay's settings" />
+<Screenshot image={sourceBarImage} alt="Overlay toolbar for a streamed window" />
 
 | Part | What it shows |
 | --- | --- |
-| App icon | The icon of the app or display the overlay is showing. |
-| Source title | The app or display name, with the window's title below it. |
-| Host | Where the source comes from: **This Frame** for the headset, or the name of the PC streaming it. |
-| Signal | Connection strength to that PC. Green is strong; yellow is weaker. |
-| Source list | Opens the list of every display and window you can show. |
-| Overlay settings | Opens the overlay's [settings](/getting-started/overlays), such as Pin, Anchor, Brightness and FPS. |
+| Switch source | Select the app icon to open the [source list](#source-list). |
+| Host PC | The PC streaming this source. |
+| Signal | Connection quality to that PC. Green is strong; orange is weaker. |
+| Settings | Opens the overlay's [settings](#overlay-settings). |
+| Close | Removes the overlay. |
+| Active modifiers | The [modifiers](#pin) turned on for this overlay, such as Pin, Auto Hide and its anchor. |
 
 ## Source List
 
 The source list combines displays and windows from the Steam Frame and every paired PC.
 
-<Screenshot image={sourcePickerImage} divisor={2} alt="Expanded source list with displays and windows from several hosts" />
+<Screenshot image={sourcePickerImage} alt="Source list with displays and windows from several hosts" />
 
 | Part | What it shows |
 | --- | --- |
 | Host filter | Narrows the list. **All** shows every host, **This Frame** only the headset, and a PC's name only that PC. |
-| Display number | The monitor's number on its own host, so two hosts can each have a Display 1. |
-| Resolution | The monitor's size and refresh rate or role, to tell similar monitors apart. |
+| Host PC and signal | Where each display or window comes from, and the connection quality to that PC. Displays are numbered per host, so two hosts can each have a Display 1. |
 | Selected | The highlighted entry is the current source. Select any other entry to switch to it right away. |
 
 ## Overlay Settings
 
-Select **Overlay settings** to open the overlay's settings below the current source.
+Select **Settings** on an overlay's toolbar to open its settings.
 
-<Screenshot image={overlaySettingsImage} divisor={2} alt="Overlay settings" />
-
-### Capture
-
-The display or window this overlay shows. See [Selecting a Display or Window](#selecting-a-display-or-window).
+<Screenshot image={overlaySettingsImage} alt="Overlay settings" />
 
 ### Pin
 <SettingMeta default="Off" />
