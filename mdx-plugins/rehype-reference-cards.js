@@ -4,7 +4,7 @@
 
 const CARD_PAGES = [
   // One card per setting or command.
-  { path: /[\\/]pages[\\/](settings|Developer[\\/]websocket-api[\\/]commands)[\\/]/, heading: 3 },
+  { path: /[\\/]pages[\\/](settings|steam-frame|Developer[\\/]websocket-api[\\/]commands)[\\/]/, heading: 3 },
   { path: /[\\/]pages[\\/]getting-started[\\/]overlays\.mdx$/, heading: 3 },
   // One card per issue.
   { path: /[\\/]pages[\\/]commonissues\.mdx$/, heading: 2 },
