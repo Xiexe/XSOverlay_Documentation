@@ -71,6 +71,33 @@ await Send("RequestDeviceInformation");
 }[]
 ```
 
+### RequestPlatformInformation <Beta /> [#requestplatforminformation]
+<CommandMeta response="UpdatePlatformInformation" />
+
+Which platform XSOverlay is running on. Use it to adapt your app when XSOverlay runs on a [Steam Frame](/steam-frame/streaming).
+
+<Example>
+
+```js
+on('UpdatePlatformInformation', (platform) => console.log(platform.os, platform.isSteamFrame));
+send('RequestPlatformInformation');
+```
+
+```cs
+On("UpdatePlatformInformation", (platform, _) =>
+    Console.WriteLine($"{platform.GetProperty("os")} {platform.GetProperty("isSteamFrame")}"));
+await Send("RequestPlatformInformation");
+```
+
+</Example>
+
+```ts filename="Response"
+{
+  os: 'windows' | 'linux'
+  isSteamFrame: boolean
+}
+```
+
 ### RequestRuntimePerformance
 <CommandMeta response="UpdateRuntimePerformance" />
 

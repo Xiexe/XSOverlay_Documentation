@@ -3,6 +3,10 @@ import { DocsThemeConfig } from 'nextra-theme-docs'
 import { CommandMeta, SettingMeta } from './components/meta'
 import { Example } from './components/example'
 import { Screenshot } from './components/screenshot'
+import { Beta } from './components/beta'
+
+// Pages for features only on XSOverlay's beta branch.
+const betaRoutes = new Set(['/settings/audio', '/steam-frame'])
 
 const config: DocsThemeConfig = {
   useNextSeoProps() {
@@ -11,7 +15,15 @@ const config: DocsThemeConfig = {
   // #29BCB7
   primaryHue: 178,
   primarySaturation: 64,
-  components: { SettingMeta, CommandMeta, Example, Screenshot },
+  components: { SettingMeta, CommandMeta, Example, Screenshot, Beta },
+  sidebar: {
+    titleComponent: ({ title, route }: { title: React.ReactNode, route: string }) => (
+      <>
+        {title}
+        {betaRoutes.has(route) && <Beta />}
+      </>
+    ),
+  },
   head: (
       <>
           <link

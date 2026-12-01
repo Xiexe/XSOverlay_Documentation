@@ -103,3 +103,107 @@ article .reference-card > :is(h2, h3) {
   height: auto;
   margin: 1.5rem auto;
 }
+
+/* Marks a beta feature beside its page title and sidebar entry; see components/beta.tsx. */
+.beta-badge {
+  display: inline-block;
+  margin-left: 0.5em;
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 0.3em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  vertical-align: middle;
+}
+
+/* vertical-align: middle sits on the x-height, below the centre of the title's capitals. */
+:is(h1, h2, h3):has(> .beta-badge) {
+  display: flex;
+  align-items: center;
+}
+
+:is(h1, h2, h3) > .beta-badge {
+  color: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45%);
+}
+
+h1 > .beta-badge {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+/* Streaming data-flow diagram; see components/streaming-diagram.tsx. */
+.streaming-diagram {
+  --streaming-accent: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45%);
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  margin: 1.5rem auto;
+  font-size: 15px;
+}
+
+.streaming-diagram__device rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.25;
+  stroke-dasharray: 6 5;
+}
+
+.streaming-diagram__heading {
+  fill: currentColor;
+  font-weight: 700;
+}
+
+.streaming-diagram__node rect {
+  fill: hsl(var(--nextra-primary-hue) 10% 50% / 0.08);
+  stroke: currentColor;
+  stroke-opacity: 0.35;
+}
+
+.streaming-diagram__node text {
+  fill: currentColor;
+  font-weight: 600;
+}
+
+.streaming-diagram__node--accent rect {
+  fill: hsl(var(--nextra-primary-hue) 40% 50% / 0.12);
+  stroke: var(--streaming-accent);
+  stroke-opacity: 1;
+}
+
+.streaming-diagram__link {
+  stroke: currentColor;
+  stroke-opacity: 0.5;
+  stroke-width: 2;
+}
+
+.streaming-diagram__link--accent {
+  stroke: var(--streaming-accent);
+  stroke-opacity: 1;
+}
+
+.streaming-diagram__arrowhead {
+  fill: currentColor;
+  fill-opacity: 0.5;
+}
+
+.streaming-diagram__arrowhead--accent {
+  fill: var(--streaming-accent);
+}
+
+.streaming-diagram__label {
+  fill: currentColor;
+  font-size: 13px;
+}
+
+.streaming-diagram__note {
+  fill: currentColor;
+  fill-opacity: 0.6;
+  font-size: 13px;
+}
+
+/* On a top-level page the breadcrumb is only the page's own name, repeating the title below it. */
+.nextra-breadcrumb:not(:has(> :nth-child(2))) {
+  display: none;
+}

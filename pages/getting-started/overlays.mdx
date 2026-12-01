@@ -1,9 +1,35 @@
+import { Callout } from 'nextra/components'
 import overlaySettingsImage from '../../img/ui/overlay-settings-annotated.png'
+import overlayToolbarImage from '../../img/ui/overlay-toolbar-annotated.png'
 
 {/* page: overlays */}
 # Overlays
 
-Each overlay has its own settings. Open them with the Settings button on the overlay's [toolbar](/getting-started/layout-mode#overlay-toolbar).
+## Overlay Toolbar
+
+Each overlay has its own toolbar while [Layout Mode](/getting-started/layout-mode) is open.
+
+<Screenshot image={overlayToolbarImage} alt="Overlay toolbar" />
+
+| Button | Action |
+| --- | --- |
+| Settings | Opens the [overlay's settings](#overlay-settings). |
+| Windows | Chooses the window or monitor the overlay captures. |
+| Delete | Removes the overlay. |
+
+## Resize Handles <Beta /> [#resize-handles]
+
+Point just outside an overlay's edge and a handle appears along that side, wrapping around the corner as you get close to it. Point at the handle, pull the trigger, and drag outward to enlarge the overlay or inward to shrink it. The overlay scales around its center and keeps its shape.
+
+Locked overlays, a locked keyboard, and the wrist overlay (when [Allow Movement](/settings/wrist#allow-movement) is off) have no handles.
+
+## Overlay Settings
+
+Open an overlay's settings with the Settings button on its [toolbar](#overlay-toolbar).
+
+<Callout type="info">
+If you're on the beta branch, this window may look different. See [Steam Frame overlays](/steam-frame/overlays#overlay-settings) for details.
+</Callout>
 
 <Screenshot image={overlaySettingsImage} alt="Overlay settings" />
 
@@ -74,4 +100,4 @@ The frame rate the overlay updates at while inactive.
 {/* setting: CaptureSelect */}
 ### Capture
 
-The window or monitor this overlay shows. Select it to pick another; the [Windows](/getting-started/layout-mode#overlay-toolbar) button on the overlay's toolbar opens the same list.
+The window or monitor this overlay shows. Select it to pick another; the [Windows](#overlay-toolbar) button on the overlay's toolbar opens the same list.

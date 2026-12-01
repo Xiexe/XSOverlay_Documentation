@@ -13,10 +13,18 @@ If your issue isn't covered here, or you need more help, create an issue on [Git
 
 ## Log files
 
-XSOverlay writes a log file each time it runs:
+XSOverlay writes a log file each time it runs.
+
+On Windows:
 
 ```
 %USERPROFILE%\AppData\LocalLow\Xiexe\XSOverlay\output_logs\output_log_[DATE]_[TIME].txt
+```
+
+On the Steam Frame:
+
+```
+/home/steamos/.local/share/XSOverlay/output_logs/
 ```
 
 Every [notification](/Developer/websocket-api/commands/notifications#sendnotification) is logged, along with any formatting errors, which makes the log useful when building apps that use the API.
