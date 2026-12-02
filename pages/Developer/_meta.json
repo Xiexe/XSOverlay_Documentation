@@ -1,5 +1,6 @@
 {
   "websocket-api": "WebSocket API",
   "legacy-udp-notifications": "UDP Notifications (Legacy)",
-  "Soundpacks": "Sound Packs"
+  "Soundpacks": "Sound Packs",
+  "themes": "UI Themes"
 }

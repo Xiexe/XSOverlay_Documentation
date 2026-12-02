@@ -6,7 +6,7 @@ import { Screenshot } from './components/screenshot'
 import { Beta } from './components/beta'
 
 // Pages for features only on XSOverlay's beta branch.
-const betaRoutes = new Set(['/settings/audio', '/steam-frame'])
+const betaRoutes = new Set(['/settings/audio', '/steam-frame', '/Developer/themes'])
 
 const config: DocsThemeConfig = {
   useNextSeoProps() {
