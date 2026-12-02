@@ -1,0 +1,142 @@
+# UI Themes <Beta />
+
+A theme restyles every part of XSOverlay's UI with CSS. It can also replace icons and run a script. Pick one with [UI Theme](/settings/theme#ui-theme).
+
+## Theme Folders
+
+| Themes | Folder |
+| --- | --- |
+| Built in | `[XSOverlay install]/SharedAssets/Plugins/Themes/` |
+| Yours, on Windows | `%USERPROFILE%\AppData\LocalLow\Xiexe\XSOverlay\Themes\` |
+| Yours, on the Steam Frame | `~/.local/share/XSOverlay/Themes/` |
+
+Each theme is a folder with a `theme.json` in it. A theme in your folder replaces a built-in theme with the same `id`. If the selected theme is missing or broken, XSOverlay uses `Default`.
+
+## Making a Theme
+
+1. Copy `Default` or `SoftMatte` from the built-in folder into your folder and rename it.
+2. Change `id` and `name` in its `theme.json`.
+3. Select [Reload Theme](/settings/theme#reload-theme), then choose your theme in [UI Theme](/settings/theme#ui-theme).
+4. Edit its files and select **Reload Theme** again to see your changes.
+
+## theme.json
+
+```json copy filename="theme.json"
+{
+  "id": "MyTheme",
+  "name": "My Theme",
+  "author": "Your Name",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "Short description shown for the theme.",
+  "sharedCss": "shared.css",
+  "surfaces": {
+    "wrist": "surfaces/wrist.css",
+    "settings": "surfaces/settings.css",
+    "window-toolbar": "surfaces/windowChrome.css",
+    "window-settings": "surfaces/windowChrome.css",
+    "browser-address-bar": "surfaces/browserAddressBar.css",
+    "keyboard": "surfaces/keyboard.css",
+    "notification": "surfaces/notification.css",
+    "tooltip": "surfaces/tooltip.css"
+  },
+  "icons": {
+    "fontFamily": "CustomIcons",
+    "fontFile": "fonts/CustomIcons.woff2",
+    "fontFormat": "woff2",
+    "fontWeight": "normal",
+    "fontStyle": "normal",
+    "scale": 1.0,
+    "map": {
+      "bi-gear-fill": "\\f32c",
+      "material:do_not_touch": "\\ee64"
+    }
+  },
+  "script": null
+}
+```
+
+Without an `id`, the folder name is used. Without a `name`, the `id` is used. `sharedCss` applies to every surface. Each path must point to a file inside the theme's folder; any other path is ignored.
+
+| Surface | What it styles |
+| --- | --- |
+| `wrist` | The [wrist overlay](/getting-started/wrist-overlay): toolbars, media player, battery, layouts and performance stats |
+| `settings` | The settings window |
+| `window-toolbar` | Each overlay's toolbar and its modifier tray |
+| `window-settings` | Each overlay's settings and its display and window list |
+| `browser-address-bar` | The web browser's address bar |
+| `keyboard` | The [keyboard](/getting-started/keyboard) and its toolbar |
+| `notification` | [Notifications](/settings/notifications) |
+| `tooltip` | Tooltips |
+
+## Styling
+
+XSOverlay's stylesheets use the cascade layers `base, components, surface, theme`. Wrap your rules in `@layer theme { ... }` and they override XSOverlay's own without `!important`. Your icon remap, `sharedCss`, and surface stylesheet load in that order.
+
+XSOverlay sets these attributes on `<html>`:
+
+| Attribute | Value |
+| --- | --- |
+| `data-surface` | The surface key, such as `wrist` |
+| `data-color-scheme` | `dark` or `light`, from [Use Dark Theme](/settings/theme#use-dark-theme) |
+| `data-media-theme` | `true` while the [media theme](/settings/theme#use-media-theme) is applied |
+| `data-ui-theme` | The active theme's `id` |
+
+And these color variables on `:root`, updated live when settings or album art change:
+
+| Variable | Color |
+| --- | --- |
+| `--theme-hi`, `--theme-mid`, `--theme-dark` | Background tones, from lightest to darkest |
+| `--theme-contrasting` | Text: white on dark, black on light |
+| `--theme-accent`, `--theme-accent-bright` | The [Accent Color](/settings/theme#accent-color) and a brighter version of it |
+| `--theme-error`, `--theme-warning`, `--theme-confirm` | Status colors |
+| `--theme-adaptive` | [Adaptive Color](/settings/theme#adaptive-color), `0` – `1` |
+| `--media-contrast` | Text over album art, while the media theme is applied on the wrist |
+
+## Icons
+
+The `icons` block swaps XSOverlay's icons for glyphs from your own font. Icons you don't map keep their built-in glyph.
+
+| Field | |
+| --- | --- |
+| `fontFamily` | Required. The font's CSS name. |
+| `fontFile` | A `.woff2`, `.woff`, `.ttf` or `.otf` inside the theme folder. Leave it out if your CSS already declares the font. |
+| `fontFormat` | Worked out from `fontFile` when left out. |
+| `fontWeight`, `fontStyle` | Default to `normal`. |
+| `fontVariationSettings` | Settings for a variable font. |
+| `scale` | Glyph size, `0.5` – `2.0`. |
+| `verticalAlign` | A CSS `vertical-align` value. |
+| `map` | Required. Which icons to replace. |
+
+`map` keys name the icon: `bi-<name>` for Bootstrap Icons, `material:<name>` for Material Icons, and `social:<name>` for social icons. Values are a CSS escape (`"\\f32c"`), a code point (`"U+F32C"`), or the characters or ligature to show. The built-in `SoftMatte` theme maps a full set.
+
+Headset, controller and tracker icons come from SteamVR and are drawn with a CSS mask on `.device-icon::before`. Set their color with `background-color` on `.device-icon::before`, and effects such as `filter` on `.device-icon`.
+
+## Scripts
+
+Set `script` to a JavaScript module in the theme folder. It runs on each surface while [Allow Theme Scripts](/settings/theme#allow-theme-scripts) is on. Export `mount(ctx)`, and return a function that undoes your changes; it runs when the theme changes or reloads.
+
+```js copy filename="theme.js"
+export function mount(ctx) {
+  // ctx.surface, ctx.root, ctx.theme
+  const stopTheme = ctx.onThemeChange(theme => {
+    // Dark or light, accent, adaptive color or media theme changed
+  });
+
+  const stopTiles = ctx.onComponent('tile', el => {
+    // Runs for each [data-xso-component="tile"] element, now and as they're added
+    return () => {
+      // Undo changes to this element
+    };
+  });
+
+  return () => {
+    stopTheme();
+    stopTiles();
+  };
+}
+```
+
+`onComponent` takes `*` for every component, or one of `button`, `color-picker`, `description`, `divider`, `dropdown`, `remote-badge`, `section`, `segmented`, `slider`, `slider-card`, `tile` and `toggle`.
+
+`ctx.theme`, and the `detail` of the `xso:themechange` event XSOverlay dispatches on `document`, hold `id`, `name`, `revision`, `surface`, `colorScheme`, `isDark`, `adaptiveColor`, `mediaTheme` and `colors`.

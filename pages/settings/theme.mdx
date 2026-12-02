@@ -1,8 +1,18 @@
+import themeImage from '../../img/ui/theme.png'
+
 {/* page: theme */}
 # Theme
 
+<Screenshot image={themeImage} alt="Theme settings on the beta branch" />
+
 {/* section: Base_Theme */}
 ## Base Theme
+
+{/* Beta only: not in the stable settings schema yet, so it lives in Base Theme's prose to survive settings:sync. */}
+### UI Theme <Beta /> [#ui-theme]
+<SettingMeta default="Default" />
+
+The theme used across XSOverlay's UI. **Default** and **Soft Matte** are built in. To make your own, see [UI Themes](/Developer/themes).
 
 {/* setting: UseDarkTheme */}
 ### Use Dark Theme
@@ -22,10 +32,22 @@ Tints the UI's background tones with the hue of your [Accent Color](#accent-colo
 
 Themes the UI with colors taken from the album art of the media that's playing, while the wrist media player is open.
 
+{/* Beta only: not in the stable settings schema yet, so these live in Use Media Theme's prose to survive settings:sync. */}
+### Allow Theme Scripts <Beta /> [#allow-theme-scripts]
+<SettingMeta default="On" />
+
+Lets the selected [UI Theme](#ui-theme) run its script, if it has one.
+
+### Reload Theme <Beta /> [#reload-theme]
+
+Finds newly added themes and applies changes to theme files without restarting XSOverlay.
+
 {/* section: Accent_Color */}
 ## Accent Color
 
 The accent color used throughout the UI, such as button highlights, sliders and the notification timer.
+
+On the beta branch, the Red, Green and Blue sliders are replaced by a color picker. Drag across the square to set saturation and brightness and along the bar to set hue, or type a hex code.
 
 {/* setting: AccentColorR */}
 ### Red
