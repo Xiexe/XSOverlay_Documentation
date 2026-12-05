@@ -54,14 +54,14 @@ Add exceptions for both executables and the ports they use. If you've [changed t
 
 | Executable | Location | Ports |
 | --- | --- | --- |
-| `XSOverlay.exe` | Root of the installation directory | `UDP` `42069` for the [UDP Notification API](/Developer/legacy-udp-notifications), `TCP` `42070` for the [WebSocket API](/Developer/websocket-api/overview), `TCP` `42071` for its UI |
-| `XSOverlay Media Manager.exe` | `[XSOverlay install]/XSOverlay_Data/StreamingAssets/Modules/Media Manager/` | Connects to `TCP` `42070` |
+| `XSOverlay.exe` | `[XSOverlay install]/Modules/ApplicationCore/` | `UDP` `42069` for the [UDP Notification API](/Developer/legacy-udp-notifications), `TCP` `42070` for the [WebSocket API](/Developer/websocket-api/overview), `TCP` `42071` for its UI |
+| `XSOverlay Media Manager.exe` | `[XSOverlay install]/Modules/Media Manager/` | Connects to `TCP` `42070` |
 
 The installation directory is typically in your Steam folder.
 
 ## Port Bindings
 
-If XSOverlay can't bind to its ports, change them in `ExternalMessageAPIConfig.json` in `[XSOverlay install]/XSOverlay_Data/StreamingAssets/Plugins/Config/`.
+If XSOverlay can't bind to its ports, change them in `ExternalMessageAPIConfig.json` in `[XSOverlay install]/SharedAssets/Plugins/Config/`.
 
 | Option | Description | Default Value |
 | --- | --- | --- |
