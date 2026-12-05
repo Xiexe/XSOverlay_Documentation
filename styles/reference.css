@@ -314,7 +314,7 @@ article table.nx-block {
   justify-content: center;
   overflow: hidden;
   min-height: 5.5rem;
-  padding: 0.95rem 1.25rem 1rem 4.5rem;
+  padding: 0.95rem 1.25rem 1rem 5.5rem;
   border-radius: 0.75rem;
   border: 1px solid var(--ctrl-border);
   background: var(--ctrl-surface);
@@ -331,8 +331,8 @@ article table.nx-block {
 
 .quick-card__bg-icon {
   position: absolute;
-  left: -0.65rem;
-  bottom: -0.95rem;
+  left: -1rem;
+  bottom: -1.45rem;
   z-index: 0;
   pointer-events: none;
   opacity: 0.14;
@@ -351,8 +351,8 @@ article table.nx-block {
 }
 
 .quick-card__bg-icon .modifier-inline-icon {
-  width: 4.75rem;
-  height: 4.75rem;
+  width: 6.75rem;
+  height: 6.75rem;
   border: none;
   background: transparent;
   border-radius: 0;
