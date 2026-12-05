@@ -1,0 +1,68 @@
+# Controls
+
+XSOverlay uses SteamVR Input for all controller actions. Default bindings are included for major SteamVR controller families, and every action can be rebound in SteamVR's bindings menu or from the **Bindings** tab in XSOverlay's settings.
+
+## Controller layouts
+
+Select your controller to view its interactive default bindings.
+
+<ControllerLayoutCards
+  items={[
+    {
+      title: 'Steam Frame',
+      href: '/getting-started/controls/steam-frame',
+      leftSvg: '/controls/svg/frame_controller_left.svg',
+      rightSvg: '/controls/svg/frame_controller_right.svg',
+      beta: true,
+    },
+    {
+      title: 'Valve Index',
+      href: '/getting-started/controls/valve-index',
+      leftSvg: '/controls/svg/indexcontroller_left.svg',
+      rightSvg: '/controls/svg/indexcontroller_right.svg',
+    },
+    {
+      title: 'Meta Quest / Oculus Touch',
+      href: '/getting-started/controls/meta-quest',
+      leftSvg: '/controls/svg/oculus_touch_left.svg',
+      rightSvg: '/controls/svg/oculus_touch_right.svg',
+    },
+    {
+      title: 'HTC Vive',
+      href: '/getting-started/controls/htc-vive',
+      leftSvg: '/controls/svg/vive_wand.svg',
+      rightSvg: '/controls/svg/vive_wand.svg',
+      mirrorRight: true,
+    },
+    {
+      title: 'Windows Mixed Reality',
+      href: '/getting-started/controls/windows-mixed-reality',
+      leftSvg: '/controls/svg/motion_controller.svg',
+      rightSvg: '/controls/svg/motion_controller.svg',
+      mirrorRight: true,
+    },
+  ]}
+/>
+
+## Actions overview
+
+| Action | What it does |
+| --- | --- |
+| **Layout Mode** | Toggles [Layout Mode](/getting-started/layout-mode) to unlock moving, scaling, and organizing overlays. |
+| **Grab Overlay** | Holds an overlay while pointing at it so you can move it in space. |
+| **Scale Overlay** | Pull and hold the trigger while grabbing an overlay, then move your hand forward to enlarge or back to shrink. |
+| **Push / Pull Overlay** | Moves a grabbed overlay further away or closer while holding it. |
+| **Scroll** | Scrolls the desktop or browser window you are pointing at. |
+| **Left Click** | Clicks, drags, or grabs an overlay's resize handles. |
+| **Right Click** | Sends a right click when holding the right-click modifier and pulling the trigger. |
+| **Middle Click** | Sends a middle click when holding the middle-click modifier and pulling the trigger. |
+
+## Optional SteamVR actions
+
+XSOverlay also exposes extra actions in SteamVR Input that are unbound by default and can be assigned to any button:
+
+- **Recenter Window Space** — recenters all overlays in front of where you are looking.
+- **Open Window Settings** — opens the settings panel for the active overlay.
+- **Direct / Global Clicks** (`Left Click`, `Right Click`, `Middle Click`, `Right Click (Global)`, `Middle Click (Global)`) — bind dedicated buttons for clicks or cross-hand modifiers instead of using trigger chords.
+
+On the beta branch, **Unified Controller Gestures** (under [Settings › General](/settings/general#unified-controller-gestures)) lets either controller click and scroll overlays without restricting gestures to the active pointing hand.

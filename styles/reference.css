@@ -207,3 +207,266 @@ h1 > .beta-badge {
 .nextra-breadcrumb:not(:has(> :nth-child(2))) {
   display: none;
 }
+
+/* Interactive controller layout cards & diagrams; see components/controller-layout-cards.tsx and components/controller-diagram.tsx. */
+.controller-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+@media (min-width: 640px) {
+  .controller-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.controller-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0b0c10;
+  text-decoration: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.controller-card:hover {
+  border-color: rgba(56, 189, 248, 0.72);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3), 0 0 20px rgba(56, 189, 248, 0.2);
+}
+
+.controller-card__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  height: 13rem;
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  background: radial-gradient(ellipse at 50% 45%, rgba(56, 189, 248, 0.09) 0%, rgba(11, 12, 16, 0) 70%);
+}
+
+.controller-card__svg {
+  height: 100%;
+  max-width: 46%;
+  object-fit: contain;
+  opacity: 0.92;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.controller-card:hover .controller-card__svg {
+  transform: scale(1.03);
+  opacity: 1;
+}
+
+.controller-card__svg--mirrored {
+  transform: scaleX(-1);
+}
+
+.controller-card:hover .controller-card__svg--mirrored {
+  transform: scaleX(-1.03) scaleY(1.03);
+}
+
+.controller-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #f4f4f5;
+  transition: color 150ms ease;
+}
+
+.controller-card:hover .controller-card__footer {
+  color: #bae6fd;
+}
+
+.controller-diagram {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+@media (min-width: 1024px) {
+  .controller-diagram {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.controller-diagram__panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0b0c10;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.controller-diagram__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.75rem 1rem;
+}
+
+.controller-diagram__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #f4f4f5;
+}
+
+.controller-diagram__hint {
+  font-size: 0.75rem;
+  color: #a1a1aa;
+}
+
+.controller-diagram__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0.75rem;
+  background: radial-gradient(ellipse at 50% 45%, rgba(56, 189, 248, 0.08) 0%, rgba(11, 12, 16, 0) 70%);
+}
+
+.controller-diagram__svg {
+  display: block;
+  width: 100%;
+  max-height: 24rem;
+  height: auto;
+  overflow: visible;
+}
+
+.controller-diagram__pin {
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.controller-diagram__pin--dimmed {
+  opacity: 0.3;
+}
+
+.controller-diagram__bindings {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.015);
+  padding: 0.875rem;
+}
+
+.controller-diagram__row {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.625rem 0.75rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.controller-diagram__row:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.controller-diagram__row--active-overlay {
+  border-color: rgba(56, 189, 248, 0.78);
+  background: rgba(56, 189, 248, 0.05);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 0 18px rgba(56, 189, 248, 0.25);
+}
+
+.controller-diagram__row--active-pointer {
+  border-color: rgba(52, 211, 153, 0.78);
+  background: rgba(52, 211, 153, 0.05);
+  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35), 0 0 18px rgba(52, 211, 153, 0.25);
+}
+
+.controller-diagram__row--active-modifier {
+  border-color: rgba(251, 191, 36, 0.78);
+  background: rgba(251, 191, 36, 0.05);
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 0 18px rgba(251, 191, 36, 0.25);
+}
+
+.controller-diagram__row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.controller-diagram__pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.controller-diagram__plus {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #71717a;
+}
+
+.controller-diagram__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.25rem;
+  min-width: 1.25rem;
+  padding: 0 0.4rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.controller-diagram__pill--overlay {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.16);
+  color: #bae6fd;
+}
+
+.controller-diagram__pill--pointer {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.16);
+  color: #a7f3d0;
+}
+
+.controller-diagram__pill--modifier {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.16);
+  color: #fde68a;
+}
+
+.controller-diagram__action {
+  margin-left: 0.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #f4f4f5;
+}
+
+.controller-diagram__input {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #d4d4d8;
+}
+
+.controller-diagram__desc {
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #a1a1aa;
+}

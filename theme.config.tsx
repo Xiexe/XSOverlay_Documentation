@@ -4,9 +4,16 @@ import { CommandMeta, SettingMeta } from './components/meta'
 import { Example } from './components/example'
 import { Screenshot } from './components/screenshot'
 import { Beta } from './components/beta'
+import { ControllerDiagram } from './components/controller-diagram'
+import { ControllerLayoutCards } from './components/controller-layout-cards'
 
 // Pages for features only on XSOverlay's beta branch.
-const betaRoutes = new Set(['/settings/audio', '/steam-frame', '/Developer/themes'])
+const betaRoutes = new Set([
+  '/settings/audio',
+  '/steam-frame',
+  '/Developer/themes',
+  '/getting-started/controls/steam-frame',
+])
 
 const config: DocsThemeConfig = {
   useNextSeoProps() {
@@ -15,7 +22,15 @@ const config: DocsThemeConfig = {
   // #29BCB7
   primaryHue: 178,
   primarySaturation: 64,
-  components: { SettingMeta, CommandMeta, Example, Screenshot, Beta },
+  components: {
+    SettingMeta,
+    CommandMeta,
+    Example,
+    Screenshot,
+    Beta,
+    ControllerDiagram,
+    ControllerLayoutCards,
+  },
   sidebar: {
     titleComponent: ({ title, route }: { title: React.ReactNode, route: string }) => (
       <>
