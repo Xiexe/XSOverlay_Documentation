@@ -23,14 +23,27 @@ type SettingMetaProps = {
   unlockedBy?: string
 }
 
-export function SettingMeta(props: SettingMetaProps) {
-  return <Meta props={props} fields={[
-    ['default', 'Default'],
-    ['range', 'Range'],
-    ['options', 'Options'],
-    ['shownWhen', 'Shown when'],
-    ['unlockedBy', 'Unlocked by'],
-  ]} />
+const SETTING_FIELDS: Field<SettingMetaProps>[] = [
+  ['range', 'Range'],
+  ['options', 'Options'],
+  ['shownWhen', 'Shown when'],
+  ['unlockedBy', 'Unlocked by'],
+]
+
+export function SettingMeta({ default: defaultValue, ...rest }: SettingMetaProps) {
+  const hasOther = SETTING_FIELDS.some(([key]) => Boolean(rest[key]))
+
+  return (
+    <>
+      {defaultValue && (
+        <span className="meta-chip meta-chip--default">
+          <span className="meta-label">Default</span>
+          {defaultValue}
+        </span>
+      )}
+      {hasOther && <Meta props={rest} fields={SETTING_FIELDS} />}
+    </>
+  )
 }
 
 type CommandMetaProps = {
