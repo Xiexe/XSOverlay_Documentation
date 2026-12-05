@@ -209,6 +209,78 @@ h1 > .beta-badge {
 }
 
 /* Interactive controller layout cards & diagrams; see components/controller-layout-cards.tsx and components/controller-diagram.tsx. */
+:root {
+  --ctrl-surface: hsl(var(--nextra-primary-hue) 12% 98%);
+  --ctrl-surface-subtle: hsl(var(--nextra-primary-hue) 15% 50% / 0.045);
+  --ctrl-border: hsl(var(--nextra-primary-hue) 10% 50% / 0.22);
+  --ctrl-border-subtle: hsl(var(--nextra-primary-hue) 10% 50% / 0.14);
+  --ctrl-border-hover: hsl(var(--nextra-primary-hue) 10% 50% / 0.34);
+  --ctrl-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  --ctrl-stage-glow: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.1);
+  --ctrl-svg-filter: invert(1) brightness(0.18);
+  --ctrl-dot-stroke: #ffffff;
+  --ctrl-text: inherit;
+  --ctrl-text-muted: rgba(17, 24, 39, 0.72);
+  --ctrl-text-subtle: rgba(17, 24, 39, 0.56);
+  --ctrl-accent: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 36%);
+  --ctrl-accent-ring: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.3);
+  --ctrl-accent-glow: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.18);
+
+  --ctrl-overlay: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 36%);
+  --ctrl-overlay-glow: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.28);
+  --ctrl-overlay-bg: hsl(var(--nextra-primary-hue) 55% 94%);
+  --ctrl-overlay-text: hsl(var(--nextra-primary-hue) 70% 22%);
+  --ctrl-overlay-row-bg: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.07);
+
+  --ctrl-pointer: #2563eb;
+  --ctrl-pointer-glow: rgba(37, 99, 235, 0.25);
+  --ctrl-pointer-bg: #eff6ff;
+  --ctrl-pointer-text: #1d4ed8;
+  --ctrl-pointer-row-bg: rgba(37, 99, 235, 0.06);
+
+  --ctrl-modifier: #b8651b;
+  --ctrl-modifier-glow: rgba(184, 101, 27, 0.25);
+  --ctrl-modifier-bg: #fef5ec;
+  --ctrl-modifier-text: #8c480f;
+  --ctrl-modifier-row-bg: rgba(184, 101, 27, 0.07);
+}
+
+.dark {
+  --ctrl-surface: rgba(255, 255, 255, 0.025);
+  --ctrl-surface-subtle: rgba(255, 255, 255, 0.02);
+  --ctrl-border: hsl(var(--nextra-primary-hue) 10% 50% / 0.22);
+  --ctrl-border-subtle: rgba(255, 255, 255, 0.08);
+  --ctrl-border-hover: rgba(255, 255, 255, 0.18);
+  --ctrl-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --ctrl-stage-glow: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.12);
+  --ctrl-svg-filter: none;
+  --ctrl-dot-stroke: #111111;
+  --ctrl-text: inherit;
+  --ctrl-text-muted: rgba(244, 244, 245, 0.78);
+  --ctrl-text-subtle: rgba(244, 244, 245, 0.56);
+  --ctrl-accent: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 55%);
+  --ctrl-accent-ring: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.38);
+  --ctrl-accent-glow: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.22);
+
+  --ctrl-overlay: #29bcb7;
+  --ctrl-overlay-glow: rgba(41, 188, 183, 0.38);
+  --ctrl-overlay-bg: #0c2726;
+  --ctrl-overlay-text: #ccf5f3;
+  --ctrl-overlay-row-bg: rgba(41, 188, 183, 0.08);
+
+  --ctrl-pointer: #60a5fa;
+  --ctrl-pointer-glow: rgba(96, 165, 250, 0.38);
+  --ctrl-pointer-bg: #10233d;
+  --ctrl-pointer-text: #dbeafe;
+  --ctrl-pointer-row-bg: rgba(96, 165, 250, 0.08);
+
+  --ctrl-modifier: #e8a264;
+  --ctrl-modifier-glow: rgba(232, 162, 100, 0.4);
+  --ctrl-modifier-bg: #2e1d0f;
+  --ctrl-modifier-text: #fde8d3;
+  --ctrl-modifier-row-bg: rgba(232, 162, 100, 0.08);
+}
+
 .controller-cards {
   display: grid;
   grid-template-columns: 1fr;
@@ -226,16 +298,17 @@ h1 > .beta-badge {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #0b0c10;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ctrl-border);
+  background: var(--ctrl-surface);
   text-decoration: none;
+  color: var(--ctrl-text);
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .controller-card:hover {
-  border-color: rgba(56, 189, 248, 0.72);
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3), 0 0 20px rgba(56, 189, 248, 0.2);
+  border-color: var(--ctrl-accent);
+  box-shadow: 0 0 0 1px var(--ctrl-accent-ring), 0 0 20px var(--ctrl-accent-glow);
 }
 
 .controller-card__stage {
@@ -246,14 +319,15 @@ h1 > .beta-badge {
   height: 13rem;
   width: 100%;
   padding: 1.25rem 1.5rem;
-  background: radial-gradient(ellipse at 50% 45%, rgba(56, 189, 248, 0.09) 0%, rgba(11, 12, 16, 0) 70%);
+  background: radial-gradient(ellipse at 50% 45%, var(--ctrl-stage-glow) 0%, transparent 70%);
 }
 
 .controller-card__svg {
   height: 100%;
   max-width: 46%;
   object-fit: contain;
-  opacity: 0.92;
+  opacity: 0.88;
+  filter: var(--ctrl-svg-filter);
   transition: transform 200ms ease, opacity 200ms ease;
 }
 
@@ -275,18 +349,18 @@ h1 > .beta-badge {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid var(--ctrl-border-subtle);
+  background: var(--ctrl-surface-subtle);
   padding: 0.75rem 1rem;
   text-align: center;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #f4f4f5;
+  color: var(--ctrl-text);
   transition: color 150ms ease;
 }
 
 .controller-card:hover .controller-card__footer {
-  color: #bae6fd;
+  color: var(--ctrl-accent);
 }
 
 .controller-diagram {
@@ -306,10 +380,10 @@ h1 > .beta-badge {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #0b0c10;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  border-radius: 0.75rem;
+  border: 1px solid var(--ctrl-border);
+  background: var(--ctrl-surface);
+  box-shadow: var(--ctrl-shadow);
 }
 
 .controller-diagram__header {
@@ -317,7 +391,7 @@ h1 > .beta-badge {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--ctrl-border-subtle);
   padding: 0.75rem 1rem;
 }
 
@@ -325,12 +399,12 @@ h1 > .beta-badge {
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #f4f4f5;
+  color: var(--ctrl-text);
 }
 
 .controller-diagram__hint {
   font-size: 0.75rem;
-  color: #a1a1aa;
+  color: var(--ctrl-text-subtle);
 }
 
 .controller-diagram__stage {
@@ -339,7 +413,7 @@ h1 > .beta-badge {
   align-items: center;
   justify-content: center;
   padding: 1rem 0.75rem;
-  background: radial-gradient(ellipse at 50% 45%, rgba(56, 189, 248, 0.08) 0%, rgba(11, 12, 16, 0) 70%);
+  background: radial-gradient(ellipse at 50% 45%, var(--ctrl-stage-glow) 0%, transparent 70%);
 }
 
 .controller-diagram__svg {
@@ -350,13 +424,17 @@ h1 > .beta-badge {
   overflow: visible;
 }
 
+.controller-diagram__artwork {
+  filter: var(--ctrl-svg-filter);
+}
+
 .controller-diagram__pin {
   cursor: pointer;
   transition: opacity 150ms ease;
 }
 
 .controller-diagram__pin--dimmed {
-  opacity: 0.3;
+  opacity: 0.28;
 }
 
 .controller-diagram__bindings {
@@ -364,39 +442,39 @@ h1 > .beta-badge {
   flex: 1;
   flex-direction: column;
   gap: 0.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.015);
+  border-top: 1px solid var(--ctrl-border-subtle);
+  background: var(--ctrl-surface-subtle);
   padding: 0.875rem;
 }
 
 .controller-diagram__row {
-  border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.02);
+  border-radius: 0.625rem;
+  border: 1px solid var(--ctrl-border-subtle);
+  background: var(--ctrl-surface);
   padding: 0.625rem 0.75rem;
   transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
 }
 
 .controller-diagram__row:hover {
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--ctrl-border-hover);
 }
 
 .controller-diagram__row--active-overlay {
-  border-color: rgba(56, 189, 248, 0.78);
-  background: rgba(56, 189, 248, 0.05);
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 0 18px rgba(56, 189, 248, 0.25);
+  border-color: var(--ctrl-overlay);
+  background: var(--ctrl-overlay-row-bg);
+  box-shadow: 0 0 0 1px var(--ctrl-overlay-glow), 0 0 16px var(--ctrl-overlay-glow);
 }
 
 .controller-diagram__row--active-pointer {
-  border-color: rgba(52, 211, 153, 0.78);
-  background: rgba(52, 211, 153, 0.05);
-  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35), 0 0 18px rgba(52, 211, 153, 0.25);
+  border-color: var(--ctrl-pointer);
+  background: var(--ctrl-pointer-row-bg);
+  box-shadow: 0 0 0 1px var(--ctrl-pointer-glow), 0 0 16px var(--ctrl-pointer-glow);
 }
 
 .controller-diagram__row--active-modifier {
-  border-color: rgba(251, 191, 36, 0.78);
-  background: rgba(251, 191, 36, 0.05);
-  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 0 18px rgba(251, 191, 36, 0.25);
+  border-color: var(--ctrl-modifier);
+  background: var(--ctrl-modifier-row-bg);
+  box-shadow: 0 0 0 1px var(--ctrl-modifier-glow), 0 0 16px var(--ctrl-modifier-glow);
 }
 
 .controller-diagram__row-head {
@@ -415,7 +493,7 @@ h1 > .beta-badge {
 .controller-diagram__plus {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #71717a;
+  color: var(--ctrl-text-subtle);
 }
 
 .controller-diagram__pill {
@@ -433,40 +511,40 @@ h1 > .beta-badge {
 }
 
 .controller-diagram__pill--overlay {
-  border-color: rgba(56, 189, 248, 0.45);
-  background: rgba(56, 189, 248, 0.16);
-  color: #bae6fd;
+  border-color: var(--ctrl-overlay);
+  background: var(--ctrl-overlay-bg);
+  color: var(--ctrl-overlay-text);
 }
 
 .controller-diagram__pill--pointer {
-  border-color: rgba(52, 211, 153, 0.45);
-  background: rgba(52, 211, 153, 0.16);
-  color: #a7f3d0;
+  border-color: var(--ctrl-pointer);
+  background: var(--ctrl-pointer-bg);
+  color: var(--ctrl-pointer-text);
 }
 
 .controller-diagram__pill--modifier {
-  border-color: rgba(251, 191, 36, 0.45);
-  background: rgba(251, 191, 36, 0.16);
-  color: #fde68a;
+  border-color: var(--ctrl-modifier);
+  background: var(--ctrl-modifier-bg);
+  color: var(--ctrl-modifier-text);
 }
 
 .controller-diagram__action {
   margin-left: 0.125rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #f4f4f5;
+  color: var(--ctrl-text);
 }
 
 .controller-diagram__input {
   margin-top: 0.25rem;
   font-size: 0.75rem;
   font-weight: 500;
-  color: #d4d4d8;
+  color: var(--ctrl-text-muted);
 }
 
 .controller-diagram__desc {
   margin-top: 0.125rem;
   font-size: 0.75rem;
   line-height: 1.5;
-  color: #a1a1aa;
+  color: var(--ctrl-text-subtle);
 }

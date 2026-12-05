@@ -54,32 +54,32 @@ const TONE_STYLES: Record<
   }
 > = {
   overlay: {
-    stroke: '#38bdf8',
-    fill: '#38bdf8',
-    glow: 'rgba(56, 189, 248, 0.38)',
-    badgeBg: '#0c2436',
-    badgeBorder: '#38bdf8',
-    badgeText: '#e0f2fe',
+    stroke: 'var(--ctrl-overlay)',
+    fill: 'var(--ctrl-overlay)',
+    glow: 'var(--ctrl-overlay-glow)',
+    badgeBg: 'var(--ctrl-overlay-bg)',
+    badgeBorder: 'var(--ctrl-overlay)',
+    badgeText: 'var(--ctrl-overlay-text)',
     rowActiveClass: 'controller-diagram__row--active-overlay',
     pillClass: 'controller-diagram__pill--overlay',
   },
   pointer: {
-    stroke: '#34d399',
-    fill: '#34d399',
-    glow: 'rgba(52, 211, 153, 0.38)',
-    badgeBg: '#0a2920',
-    badgeBorder: '#34d399',
-    badgeText: '#d1fae5',
+    stroke: 'var(--ctrl-pointer)',
+    fill: 'var(--ctrl-pointer)',
+    glow: 'var(--ctrl-pointer-glow)',
+    badgeBg: 'var(--ctrl-pointer-bg)',
+    badgeBorder: 'var(--ctrl-pointer)',
+    badgeText: 'var(--ctrl-pointer-text)',
     rowActiveClass: 'controller-diagram__row--active-pointer',
     pillClass: 'controller-diagram__pill--pointer',
   },
   modifier: {
-    stroke: '#fbbf24',
-    fill: '#fbbf24',
-    glow: 'rgba(251, 191, 36, 0.42)',
-    badgeBg: '#2e2108',
-    badgeBorder: '#fbbf24',
-    badgeText: '#fef3c7',
+    stroke: 'var(--ctrl-modifier)',
+    fill: 'var(--ctrl-modifier)',
+    glow: 'var(--ctrl-modifier-glow)',
+    badgeBg: 'var(--ctrl-modifier-bg)',
+    badgeBorder: 'var(--ctrl-modifier)',
+    badgeText: 'var(--ctrl-modifier-text)',
     rowActiveClass: 'controller-diagram__row--active-modifier',
     pillClass: 'controller-diagram__pill--modifier',
   },
@@ -157,7 +157,8 @@ export function ControllerDiagram({ controllers }: ControllerDiagramProps) {
                     width={imgW}
                     height={imgH}
                     preserveAspectRatio="xMidYMid meet"
-                    opacity={hasAnyHighlight ? 0.8 : 0.94}
+                    className="controller-diagram__artwork"
+                    opacity={hasAnyHighlight ? 0.78 : 0.92}
                   />
                 </g>
 
@@ -203,7 +204,7 @@ export function ControllerDiagram({ controllers }: ControllerDiagramProps) {
                         cy={ay}
                         r={highlighted ? 5.5 : 4.2}
                         fill={tone.fill}
-                        stroke="#0b0c10"
+                        stroke="var(--ctrl-dot-stroke)"
                         strokeWidth={1.8}
                       />
 
