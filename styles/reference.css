@@ -30,10 +30,58 @@ article:has(.meta) h2 {
 
 /* One card per setting, API command or troubleshooting issue; see mdx-plugins/rehype-reference-cards.js. */
 .reference-card {
+  position: relative;
   margin-top: 1.5rem;
   padding: 1.25rem 1.5rem;
   border: 1px solid hsl(var(--nextra-primary-hue) 10% 50% / 0.2);
   border-radius: 0.75rem;
+}
+
+.reference-card:has(> .modifier-card-icon) {
+  padding-right: 5.5rem;
+}
+
+.modifier-card-icon {
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.45);
+  background: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.12);
+  color: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45%);
+  pointer-events: none;
+}
+
+.dark .modifier-card-icon {
+  color: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 55%);
+}
+
+.modifier-card-icon svg {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+@media (max-width: 640px) {
+  .reference-card:has(> .modifier-card-icon) {
+    padding-right: 4.5rem;
+  }
+
+  .modifier-card-icon {
+    right: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .modifier-card-icon svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
 }
 
 /* The card a link's #hash points at; see components/use-target-card-highlight.ts.
@@ -82,7 +130,8 @@ article .reference-card > :is(h2, h3) {
 }
 
 .reference-card > h3 + .meta + p,
-.reference-card > h3 + .meta + ul {
+.reference-card > h3 + .meta + ul,
+.reference-card > h3 + .meta + .modifier-card-icon + p {
   margin-top: 0.75rem;
 }
 
