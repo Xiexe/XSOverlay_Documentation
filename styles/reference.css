@@ -67,6 +67,28 @@ article:has(.meta) h2 {
   height: 1.625rem;
 }
 
+.modifier-inline-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  border: 1px solid hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.4);
+  background: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.12);
+  color: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45%);
+  vertical-align: middle;
+}
+
+.dark .modifier-inline-icon {
+  color: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 55%);
+}
+
+.modifier-inline-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
 @media (max-width: 640px) {
   .reference-card:has(> .modifier-card-icon) {
     padding-right: 4.5rem;

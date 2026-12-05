@@ -46,69 +46,33 @@ Open an overlay's settings with the **Settings** button on its [toolbar](#overla
 <Screenshot image={overlaySettingsImage} alt="Overlay settings" />
 
 {/* section: Modifiers */}
-## Modifiers
+### Modifiers
 
-{/* setting: Pin */}
-### Pin
-<SettingMeta default="Off" />
-<ModifierIcon name="pin" />
+| Name | Icon | Default | Description |
+| --- | --- | --- | --- |
+| <span id="pin" />**Pin** | <ModifierIcon name="pin" inline /> | Off | Keeps the overlay visible when [Layout Mode](/getting-started/layout-mode) is closed. |
+| <span id="auto-hide" />**Auto Hide** | <ModifierIcon name="autoHide" inline /> | Off | Hides the overlay when you look away from it, based on the [Overlay Clip Angle](/settings/overlays#overlay-clip-angle), similar to the wrist overlay. |
+| <span id="lock" />**Lock** | <ModifierIcon name="lock" inline /> | Off | Prevents all interaction with the overlay, including grabbing and clicking. |
+| <span id="block-input" />**Block Input** | <ModifierIcon name="blockInput" inline /> | Off | Prevents mouse input on the overlay. |
 
-Keeps the overlay visible when [Layout Mode](/getting-started/layout-mode) is closed.
+{/* section: TrackingSpace */}
+### Tracking Space
 
-{/* setting: AutoHide */}
-### Auto Hide
-<SettingMeta default="Off" />
-<ModifierIcon name="autoHide" />
+Chooses what the overlay is attached to. **HMD**, **Left**, and **Right** display your connected SteamVR headset and controller icons.
 
-Hides the overlay when you look away from it, based on the [Overlay Clip Angle](/settings/overlays#overlay-clip-angle), similar to the wrist overlay.
-
-{/* setting: Lock */}
-### Lock
-<SettingMeta default="Off" />
-<ModifierIcon name="lock" />
-
-Prevents all interaction with the overlay, including grabbing and clicking.
-
-{/* setting: BlockInput */}
-### Block Input
-<SettingMeta default="Off" />
-<ModifierIcon name="blockInput" />
-
-Prevents mouse input on the overlay.
+| Name | Icon | Default | Description |
+| --- | --- | --- | --- |
+| **World** | <ModifierIcon name="world" inline /> | Default | Stays in place in your play space. |
+| **HMD** | <ModifierIcon name="hmd" inline /> | — | Follows your head. |
+| **Left** | <ModifierIcon name="controllerLeft" inline /> | — | Follows your left controller. |
+| **Right** | <ModifierIcon name="controllerRight" inline /> | — | Follows your right controller. |
 
 {/* section: Settings */}
-## Settings
+### Settings
 
-{/* setting: TrackingSpace */}
-### Tracking Space
-<SettingMeta default="World" />
-
-What the overlay is attached to.
-
-- **World**: stays in place in your play space.
-- **HMD**: follows your head.
-- **Left** / **Right**: follows that controller.
-
-{/* setting: Brightness */}
-### Brightness
-<SettingMeta default="100%" range="0% – 100%" />
-
-How bright the overlay is.
-
-{/* setting: Opacity */}
-### Opacity
-<SettingMeta default="100%" range="0% – 100%" />
-
-The overlay's opacity.
-
-{/* setting: MinFPS */}
-### Min FPS
-<SettingMeta default="30 FPS" range="1 FPS – 144 FPS" />
-
-The frame rate the overlay updates at while inactive.
-
-{/* setting: MaxFPS */}
-### Max FPS
-<SettingMeta default="60 FPS" range="1 FPS – 144 FPS" />
-
-The frame rate the overlay updates at while active.
+| Name | Icon | Default | Description |
+| --- | --- | --- | --- |
+| <span id="brightness" />**Brightness** | <ModifierIcon name="brightness" inline /> | 100% (`0% – 100%`) | How bright the overlay is. |
+| <span id="opacity" />**Opacity** | <ModifierIcon name="opacity" inline /> | 100% (`0% – 100%`) | The overlay's opacity. |
+| <span id="min-fps" />**Min FPS** | — | 30 FPS (`1 – 144 FPS`) | The frame rate the overlay updates at while inactive. |
+| <span id="max-fps" />**Max FPS** | — | 60 FPS (`1 – 144 FPS`) | The frame rate the overlay updates at while active. |
