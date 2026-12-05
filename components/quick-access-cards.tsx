@@ -17,7 +17,7 @@ export function QuickAccessCards({ items }: QuickAccessCardsProps) {
     <div className="quick-cards">
       {items.map((item) => (
         <Link key={item.href} href={item.href} className="quick-card">
-          <div className="quick-card__icon">
+          <div className="quick-card__bg-icon" aria-hidden="true">
             <ModifierIcon name={item.icon} inline />
           </div>
           <div className="quick-card__body">
