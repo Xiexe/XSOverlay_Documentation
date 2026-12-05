@@ -173,10 +173,10 @@ article .reference-card > :is(h2, h3) {
   line-height: 1.75rem;
 }
 
-/* Place a setting card's value chips (Range, Options, Default) in the top right beside its heading. */
+/* Place a setting card's metadata chips in the top right beside its heading. */
 .reference-card:has(> .meta--top-right) {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   column-gap: 1rem;
   align-items: start;
 }
@@ -196,17 +196,12 @@ article .reference-card > :is(h2, h3) {
   justify-self: end;
   justify-content: flex-end;
   margin-top: 0;
-}
-
-.reference-card:has(> .meta--top-right) > .meta--top-right .meta-chip {
-  white-space: nowrap;
+  max-width: 100%;
 }
 
 .reference-card > h3 + .meta + p,
 .reference-card > h3 + .meta + ul,
-.reference-card > h3 + .meta + .modifier-card-icon + p,
-.reference-card > h3 + .meta--top-right + .meta + p,
-.reference-card > h3 + .meta--top-right + .meta + ul {
+.reference-card > h3 + .meta + .modifier-card-icon + p {
   margin-top: 0.75rem;
 }
 

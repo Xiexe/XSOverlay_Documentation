@@ -2,9 +2,9 @@ import React from 'react'
 
 type Field<P> = [keyof P, string]
 
-function Meta<P extends Record<string, string | undefined>>({ props, fields }: { props: P, fields: Field<P>[] }) {
+function Meta<P extends Record<string, string | undefined>>({ props, fields, className }: { props: P, fields: Field<P>[], className?: string }) {
   return (
-    <div className="meta">
+    <div className={className ? `meta ${className}` : 'meta'}>
       {fields.map(([key, label]) => props[key] && (
         <span key={String(key)} className="meta-chip">
           <span className="meta-label">{label}</span>
@@ -23,36 +23,16 @@ type SettingMetaProps = {
   unlockedBy?: string
 }
 
-const TOP_RIGHT_FIELDS: Field<SettingMetaProps>[] = [
+const SETTING_FIELDS: Field<SettingMetaProps>[] = [
+  ['shownWhen', 'Shown when'],
+  ['unlockedBy', 'Unlocked by'],
   ['range', 'Range'],
   ['options', 'Options'],
   ['default', 'Default'],
 ]
 
-const BELOW_FIELDS: Field<SettingMetaProps>[] = [
-  ['shownWhen', 'Shown when'],
-  ['unlockedBy', 'Unlocked by'],
-]
-
 export function SettingMeta(props: SettingMetaProps) {
-  const hasTopRight = TOP_RIGHT_FIELDS.some(([key]) => Boolean(props[key]))
-  const hasBelow = BELOW_FIELDS.some(([key]) => Boolean(props[key]))
-
-  return (
-    <>
-      {hasTopRight && (
-        <div className="meta meta--top-right">
-          {TOP_RIGHT_FIELDS.map(([key, label]) => props[key] && (
-            <span key={String(key)} className="meta-chip">
-              <span className="meta-label">{label}</span>
-              {props[key]}
-            </span>
-          ))}
-        </div>
-      )}
-      {hasBelow && <Meta props={props} fields={BELOW_FIELDS} />}
-    </>
-  )
+  return <Meta props={props} fields={SETTING_FIELDS} className="meta--top-right" />
 }
 
 type CommandMetaProps = {
