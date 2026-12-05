@@ -313,8 +313,8 @@ article table.nx-block {
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  min-height: 5.5rem;
-  padding: 0.95rem 1.25rem 1rem 5.5rem;
+  min-height: 4.25rem;
+  padding: 0.65rem 1.15rem 0.7rem 5.25rem;
   border-radius: 0.75rem;
   border: 1px solid var(--ctrl-border);
   background: var(--ctrl-surface);
@@ -331,8 +331,8 @@ article table.nx-block {
 
 .quick-card__bg-icon {
   position: absolute;
-  left: -1rem;
-  bottom: -1.45rem;
+  left: -0.9rem;
+  bottom: -1.65rem;
   z-index: 0;
   pointer-events: none;
   opacity: 0.14;
@@ -351,8 +351,8 @@ article table.nx-block {
 }
 
 .quick-card__bg-icon .modifier-inline-icon {
-  width: 6.75rem;
-  height: 6.75rem;
+  width: 6.25rem;
+  height: 6.25rem;
   border: none;
   background: transparent;
   border-radius: 0;
@@ -369,13 +369,14 @@ article table.nx-block {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.125rem;
   min-width: 0;
 }
 
 .quick-card__title {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 600;
+  line-height: 1.3;
   color: var(--ctrl-text);
   transition: color 150ms ease;
 }
@@ -385,8 +386,8 @@ article table.nx-block {
 }
 
 .quick-card__desc {
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: 0.8125rem;
+  line-height: 1.35;
   color: var(--ctrl-text-muted);
 }
 
