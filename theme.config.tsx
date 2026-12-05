@@ -6,11 +6,24 @@ import { Screenshot } from './components/screenshot'
 import { Beta } from './components/beta'
 import { ControllerDiagram } from './components/controller-diagram'
 import { ControllerLayoutCards } from './components/controller-layout-cards'
-import { ModifierIcon } from './components/modifier-icon'
+import { ModifierIcon, type ModifierIconName } from './components/modifier-icon'
 import { QuickAccessCards } from './components/quick-access-cards'
 
 // Pages for features only on XSOverlay's beta branch.
 const betaRoutes = new Set<string>()
+
+// Icons matching XSOverlay's in-app Settings sidebar.
+const sidebarRouteIcons: Record<string, ModifierIconName> = {
+  '/settings/general': 'settingsGeneral',
+  '/settings/keyboard': 'settingsKeyboard',
+  '/settings/audio': 'settingsAudio',
+  '/settings/overlays': 'settingsOverlays',
+  '/settings/wrist': 'settingsWrist',
+  '/settings/theme': 'settingsTheme',
+  '/settings/notifications': 'settingsNotifications',
+  '/settings/experimental': 'settingsExperimental',
+  '/settings/night-light': 'settingsNightLight',
+}
 
 const config: DocsThemeConfig = {
   useNextSeoProps() {
@@ -31,12 +44,16 @@ const config: DocsThemeConfig = {
     QuickAccessCards,
   },
   sidebar: {
-    titleComponent: ({ title, route }: { title: React.ReactNode, route: string }) => (
-      <>
-        {title}
-        {betaRoutes.has(route) && <Beta />}
-      </>
-    ),
+    titleComponent: ({ title, route }: { title: React.ReactNode, route: string }) => {
+      const icon = sidebarRouteIcons[route]
+      return (
+        <span className={icon ? 'sidebar-nav-item' : undefined}>
+          {icon ? <ModifierIcon name={icon} className="sidebar-nav-icon" /> : null}
+          <span>{title}</span>
+          {betaRoutes.has(route) && <Beta />}
+        </span>
+      )
+    },
   },
   head: (
       <>
