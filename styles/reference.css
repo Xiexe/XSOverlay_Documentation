@@ -293,6 +293,78 @@ article table.nx-block {
   display: none;
 }
 
+/* Home page quick-access cards; see components/quick-access-cards.tsx. */
+.quick-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1.75rem 0;
+}
+
+@media (min-width: 640px) {
+  .quick-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.quick-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ctrl-border);
+  background: var(--ctrl-surface);
+  text-decoration: none;
+  color: var(--ctrl-text);
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.quick-card:hover {
+  border-color: var(--ctrl-accent);
+  box-shadow: 0 0 0 1px var(--ctrl-accent-ring), 0 0 20px var(--ctrl-accent-glow);
+  transform: translateY(-1px);
+}
+
+.quick-card__icon {
+  flex: 0 0 auto;
+}
+
+.quick-card__icon .modifier-inline-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.625rem;
+}
+
+.quick-card__icon .modifier-inline-icon svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.quick-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.quick-card__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ctrl-text);
+  transition: color 150ms ease;
+}
+
+.quick-card:hover .quick-card__title {
+  color: var(--ctrl-accent);
+}
+
+.quick-card__desc {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ctrl-text-subtle);
+}
+
 /* Interactive controller layout cards & diagrams; see components/controller-layout-cards.tsx and components/controller-diagram.tsx. */
 :root {
   --ctrl-surface: hsl(var(--nextra-primary-hue) 12% 98%);

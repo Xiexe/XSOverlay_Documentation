@@ -7,6 +7,7 @@ import { Beta } from './components/beta'
 import { ControllerDiagram } from './components/controller-diagram'
 import { ControllerLayoutCards } from './components/controller-layout-cards'
 import { ModifierIcon } from './components/modifier-icon'
+import { QuickAccessCards } from './components/quick-access-cards'
 
 // Pages for features only on XSOverlay's beta branch.
 const betaRoutes = new Set<string>()
@@ -27,6 +28,7 @@ const config: DocsThemeConfig = {
     ControllerDiagram,
     ControllerLayoutCards,
     ModifierIcon,
+    QuickAccessCards,
   },
   sidebar: {
     titleComponent: ({ title, route }: { title: React.ReactNode, route: string }) => (
