@@ -26,7 +26,7 @@ await Send("RequestDateTime");
 ### RequestDeviceInformation
 <CommandMeta response="UpdateDeviceInformation" />
 
-An array of tracked devices. On the beta branch, devices without a battery, such as a wired headset, are listed with `hasBattery` set to `false`.
+An array of tracked devices. Devices without a battery, such as a wired headset, are listed with `hasBattery` set to `false`.
 
 <Example>
 
@@ -57,8 +57,8 @@ await Send("RequestDeviceInformation");
   label: string
   friendlyName: string
   battery: number             // 0 – 100
-  hasBattery: boolean         // Beta
-  iconUrl: string | null      // Beta, PNG path on the UI port, 42071 by default
+  hasBattery: boolean
+  iconUrl: string | null      // PNG path on the UI port, 42071 by default
   charging: boolean
   timeEstimate: string        // Estimated battery time remaining
   connection: number          // SteamVR EDeviceActivityLevel
@@ -73,7 +73,7 @@ await Send("RequestDeviceInformation");
 }[]
 ```
 
-### RequestPlatformInformation <Beta /> [#requestplatforminformation]
+### RequestPlatformInformation [#requestplatforminformation]
 <CommandMeta response="UpdatePlatformInformation" />
 
 Which platform XSOverlay is running on. Use it to adapt your app when XSOverlay runs on a [Steam Frame](/steam-frame/streaming).
@@ -188,7 +188,7 @@ await Send("RequestAchievementInformation");
 
 </Example>
 
-### Dashboard State <Beta /> [#dashboard-state]
+### Dashboard State [#dashboard-state]
 <CommandMeta response="UpdateDashboardState" />
 
 Subscribe to `DashboardState` to receive `UpdateDashboardState` whenever the SteamVR Dashboard opens or closes. While `visible` is `true`, XSOverlay hides its overlays and shows an **XSOverlay is Hidden** card on the wrist.
@@ -214,7 +214,7 @@ await Send("SubscribeToEvents", new[] { "DashboardState" });
 }
 ```
 
-### RequestSetupState <Beta /> [#requestsetupstate]
+### RequestSetupState [#requestsetupstate]
 <CommandMeta response="UpdateSetupState" />
 
 Returns the current first-run setup wizard and interactive tutorial state, including the detected controller profile and resolved active bindings. Subscribe to `SetupState` for live updates.
@@ -280,7 +280,7 @@ type BindingControlToken = {
 }
 ```
 
-### SetupAction <Beta /> [#setupaction]
+### SetupAction [#setupaction]
 <CommandMeta jsonData="{ action, ... }" />
 
 Drives the first-run setup wizard and interactive tutorial.
@@ -306,7 +306,7 @@ await Send("SetupAction", new { action = "skip" });
 
 </Example>
 
-### UpdateTutorialTargetRect <Beta /> [#updatetutorialtargetrect]
+### UpdateTutorialTargetRect [#updatetutorialtargetrect]
 <CommandMeta jsonData="{ surface, stage, u, v }" />
 
 Reports a normalized UV target point (`0` – `1`) on `"Wrist"` or `"WindowToolbar"` for tutorial stage `0` – `9` so the tutorial callout arrow points at that control.

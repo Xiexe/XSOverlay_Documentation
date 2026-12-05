@@ -4,7 +4,7 @@
 
 Presses the matching Windows media key.
 
-On a [Steam Frame](/steam-frame/streaming) <Beta />, these control the active player. To control another, send its source `id` from [`UpdateMediaPlayer`](#requestmediaplayerupdate) as `rawData`.
+On a [Steam Frame](/steam-frame/streaming), these control the active player. To control another, send its source `id` from [`UpdateMediaPlayer`](#requestmediaplayerupdate) as `rawData`.
 
 <Example>
 
@@ -71,7 +71,7 @@ await Send("RequestMediaPlayerUpdate");
 }
 ```
 
-On a [Steam Frame](/steam-frame/streaming) <Beta />, the response also lists every player on the Frame and on paired PCs:
+On a [Steam Frame](/steam-frame/streaming), the response also lists every player on the Frame and on paired PCs:
 
 ```ts filename="Steam Frame"
 {

@@ -9,12 +9,7 @@ import { ControllerLayoutCards } from './components/controller-layout-cards'
 import { ModifierIcon } from './components/modifier-icon'
 
 // Pages for features only on XSOverlay's beta branch.
-const betaRoutes = new Set([
-  '/settings/audio',
-  '/steam-frame',
-  '/Developer/themes',
-  '/getting-started/controls/steam-frame',
-])
+const betaRoutes = new Set<string>()
 
 const config: DocsThemeConfig = {
   useNextSeoProps() {
