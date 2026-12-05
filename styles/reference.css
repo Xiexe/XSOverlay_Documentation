@@ -274,6 +274,20 @@ h1 > .beta-badge {
   font-size: 13px;
 }
 
+/* Stretch documentation tables to the full content / card width. */
+article table.nx-block {
+  display: table;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  article table.nx-block {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
 /* On a top-level page the breadcrumb is only the page's own name, repeating the title below it. */
 .nextra-breadcrumb:not(:has(> :nth-child(2))) {
   display: none;
