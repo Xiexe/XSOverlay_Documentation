@@ -17,7 +17,7 @@ Each overlay's toolbar in [Layout Mode](/getting-started/layout-mode) shows what
 | Signal | Connection quality to that PC. Green is strong; orange is weaker. |
 | Settings | Opens the overlay's [settings](#overlay-settings). |
 | Close | Removes the overlay. |
-| Active modifiers | The [modifiers](#pin) turned on for this overlay, such as Pin, Auto Hide and its anchor. |
+| Active modifiers | The [modifiers](/getting-started/overlays#modifiers) turned on for this overlay, such as Pin, Auto Hide, and its Tracking Space. |
 
 ## Source List
 
@@ -35,55 +35,8 @@ Selecting a minimized window from a paired PC automatically restores it on the h
 
 ## Overlay Settings
 
-Select **Settings** on an overlay's toolbar to open its settings.
+Select **Settings** on an overlay's toolbar to open its settings. On a Steam Frame, the **Tracking Space** selector uses your Steam Frame headset and controller icons.
 
-<Screenshot image={overlaySettingsImage} alt="Overlay settings" />
+<Screenshot image={overlaySettingsImage} alt="Overlay settings on Steam Frame" />
 
-### Pin
-<SettingMeta default="Off" />
-
-Keeps the overlay visible when [Layout Mode](/getting-started/layout-mode) is closed.
-
-### Auto Hide
-<SettingMeta default="Off" />
-
-Hides the overlay when you look away from it, based on the [Overlay Clip Angle](/settings/overlays#overlay-clip-angle), similar to the wrist overlay.
-
-### Lock
-<SettingMeta default="Off" />
-
-Prevents all interaction with the overlay, including grabbing and clicking.
-
-### Block Input
-<SettingMeta default="Off" />
-
-Prevents mouse input on the overlay.
-
-### Tracking Space
-<SettingMeta default="World" />
-
-What the overlay is attached to.
-
-- **World**: stays in place in your play space.
-- **HMD**: follows your head.
-- **Left** / **Right**: follows that controller.
-
-### Brightness
-<SettingMeta default="100%" range="0% – 100%" />
-
-How bright the overlay is.
-
-### Opacity
-<SettingMeta default="100%" range="0% – 100%" />
-
-The overlay's opacity.
-
-### Max FPS
-<SettingMeta default="60 FPS" range="1 FPS – 144 FPS" />
-
-The frame rate the overlay updates at while active.
-
-### Min FPS
-<SettingMeta default="60 FPS" range="1 FPS – 144 FPS" />
-
-The frame rate the overlay updates at while inactive.
+All overlay modifiers and settings work the same as on PC — see [Overlay Settings](/getting-started/overlays#overlay-settings) for every option (`Pin`, `Auto Hide`, `Lock`, `Block Input`, `Tracking Space`, `Brightness`, `Opacity`, `Min FPS`, and `Max FPS`).
