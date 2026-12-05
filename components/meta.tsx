@@ -23,25 +23,34 @@ type SettingMetaProps = {
   unlockedBy?: string
 }
 
-const SETTING_FIELDS: Field<SettingMetaProps>[] = [
+const TOP_RIGHT_FIELDS: Field<SettingMetaProps>[] = [
   ['range', 'Range'],
   ['options', 'Options'],
+  ['default', 'Default'],
+]
+
+const BELOW_FIELDS: Field<SettingMetaProps>[] = [
   ['shownWhen', 'Shown when'],
   ['unlockedBy', 'Unlocked by'],
 ]
 
-export function SettingMeta({ default: defaultValue, ...rest }: SettingMetaProps) {
-  const hasOther = SETTING_FIELDS.some(([key]) => Boolean(rest[key]))
+export function SettingMeta(props: SettingMetaProps) {
+  const hasTopRight = TOP_RIGHT_FIELDS.some(([key]) => Boolean(props[key]))
+  const hasBelow = BELOW_FIELDS.some(([key]) => Boolean(props[key]))
 
   return (
     <>
-      {defaultValue && (
-        <span className="meta-chip meta-chip--default">
-          <span className="meta-label">Default</span>
-          {defaultValue}
-        </span>
+      {hasTopRight && (
+        <div className="meta meta--top-right">
+          {TOP_RIGHT_FIELDS.map(([key, label]) => props[key] && (
+            <span key={String(key)} className="meta-chip">
+              <span className="meta-label">{label}</span>
+              {props[key]}
+            </span>
+          ))}
+        </div>
       )}
-      {hasOther && <Meta props={rest} fields={SETTING_FIELDS} />}
+      {hasBelow && <Meta props={props} fields={BELOW_FIELDS} />}
     </>
   )
 }
