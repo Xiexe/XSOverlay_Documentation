@@ -1,5 +1,6 @@
 import wristImage from '../../img/ui/wrist-annotated.png'
 import mediaPlayersImage from '../../img/ui/wrist-media-players-annotated.png'
+import dashboardHiddenImage from '../../img/ui/wrist-dashboard-hidden.png'
 
 # Wrist Overlay
 
@@ -32,3 +33,9 @@ On a [Steam Frame](/steam-frame/streaming), the media player includes every play
 | Media Player button | A bar for each player. The shown player's bar uses your accent color; other players that are playing pulse. |
 
 The media player follows the player that's playing until you pick one with Swap source. It stays on your pick while that player is open.
+
+## SteamVR Dashboard Open <Beta /> [#steamvr-dashboard-open]
+
+While the SteamVR Dashboard is open, XSOverlay hides its overlays and disables pointer interaction so it doesn't interfere with SteamVR. Your wrist overlay switches to an **XSOverlay is Hidden** status card displaying the time, date, and a prompt to close the SteamVR Dashboard to resume using XSOverlay.
+
+<Screenshot image={dashboardHiddenImage} alt="Wrist overlay showing XSOverlay is Hidden while the SteamVR Dashboard is open" />

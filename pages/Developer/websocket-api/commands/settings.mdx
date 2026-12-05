@@ -5,7 +5,7 @@
 
 Changes a global setting. `internalName` is a key from [`RequestGetSettings`](#requestgetsettings). `value` is always a string, such as `"true"`, `"0.5"`, or a dropdown option index like `"2"`.
 
-On the beta branch, `AccentColor` takes `"#RRGGBB"`, `"#RGB"`, or `"r,g,b"` with each channel `0` – `1`, and `UITheme` takes a theme `Id` from [`RequestThemeList`](#requestthemelist). Sending `ReloadTheme` as the `internalName` rescans the installed UI themes and sends [`UpdateThemeList`](#requestthemelist) and [`UpdateTheme`](#requestthemeupdate) to subscribers.
+On the beta branch, `AccentColor` takes `"#RRGGBB"`, `"#RGB"`, or `"r,g,b"` with each channel `0` – `1`, and `UITheme` takes a theme `Id` from [`RequestThemeList`](#requestthemelist). Sending `ReloadTheme` as the `internalName` rescans the installed UI themes and sends [`UpdateThemeList`](#requestthemelist) and [`UpdateTheme`](#requestthemeupdate) to subscribers. Sending `ResetSetup` resets `SetupCompleted` to `false`, exits Layout Mode and Settings, and reopens the first-run setup wizard.
 
 <Example>
 
@@ -53,7 +53,7 @@ Percent sliders are `0` – `1`, and dropdowns are the option's index:
 
 `AccentColor` is `{ r, g, b, a }`. `NotificationOffsets`, `WristOffsets` and `WristRotation` are `{ x, y, z }`. `WristToolbarButtons` maps each button name to `true` or `false`.
 
-On the beta branch, `UITheme` is a theme `Id` from [`RequestThemeList`](#requestthemelist), and `AllowThemeScripts` lets that theme run its script.
+On the beta branch, `UITheme` is a theme `Id` from [`RequestThemeList`](#requestthemelist), `AllowThemeScripts` lets that theme run its script, and `SetupCompleted` (`boolean`) tracks whether the first-run setup flow has been completed or skipped.
 
 ### RequestThemeUpdate
 <CommandMeta response="UpdateTheme" />

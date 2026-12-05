@@ -188,6 +188,129 @@ await Send("RequestAchievementInformation");
 
 </Example>
 
+### Dashboard State <Beta /> [#dashboard-state]
+<CommandMeta response="UpdateDashboardState" />
+
+Subscribe to `DashboardState` to receive `UpdateDashboardState` whenever the SteamVR Dashboard opens or closes. While `visible` is `true`, XSOverlay hides its overlays and shows an **XSOverlay is Hidden** card on the wrist.
+
+<Example>
+
+```js
+on('UpdateDashboardState', (state) => console.log('SteamVR Dashboard open:', state.visible));
+send('SubscribeToEvents', { jsonData: ['DashboardState'] });
+```
+
+```cs
+On("UpdateDashboardState", (state, _) =>
+    Console.WriteLine($"SteamVR Dashboard open: {state.GetProperty("visible")}"));
+await Send("SubscribeToEvents", new[] { "DashboardState" });
+```
+
+</Example>
+
+```ts filename="Event payload"
+{
+  visible: boolean
+}
+```
+
+### RequestSetupState <Beta /> [#requestsetupstate]
+<CommandMeta response="UpdateSetupState" />
+
+Returns the current first-run setup wizard and interactive tutorial state, including the detected controller profile and resolved active bindings. Subscribe to `SetupState` for live updates.
+
+<Example>
+
+```js
+on('UpdateSetupState', (state) => console.log('Setup active:', state.active, 'step:', state.step));
+send('RequestSetupState');
+```
+
+```cs
+On("UpdateSetupState", (state, _) =>
+    Console.WriteLine($"Setup active: {state.GetProperty("active")}, step: {state.GetProperty("step")}"));
+await Send("RequestSetupState");
+```
+
+</Example>
+
+```ts filename="Response"
+{
+  active: boolean
+  blockingWrist: boolean
+  returningUser: boolean
+  setupCompleted: boolean
+  step: number                    // 1 – 6
+  watchLooked: boolean
+  windowGrabbed: boolean
+  windowMoved: boolean
+  tutorialActive: boolean
+  tutorialStage: number           // 0 – 10
+  windowToolbarVisible: boolean
+  tutorialInputsDone: string[]    // e.g. 'leftClick', 'rightClick', 'middleClick', 'scroll'
+  inputMethod: number             // 0 Touch Input, 1 Emulate Mouse
+  automaticMouseControl: boolean
+  controllerProfile: string       // 'frame' | 'index' | 'quest' | 'vive'
+  activeBindings: {
+    hasLiveBindings: boolean
+    leftClick: string | null
+    rightClick: string | null
+    middleClick: string | null
+    scroll: string | null
+    pushPull: string | null
+    layoutMode: string | null
+    clauses: Record<
+      'leftClick' | 'rightClick' | 'middleClick' | 'scroll' | 'pushPull' | 'layoutMode',
+      {
+        verb: string
+        controls: BindingControlToken[]
+        withTrigger: BindingControlToken[] | null
+      }[] | null
+    >
+  }
+}
+
+type BindingControlToken = {
+  kind: string
+  label: string
+  hand: string
+  direction: string | null
+  dpadArms: string[] | null
+  padShape: string | null
+}
+```
+
+### SetupAction <Beta /> [#setupaction]
+<CommandMeta jsonData="{ action, ... }" />
+
+Drives the first-run setup wizard and interactive tutorial.
+
+| `action` | Extra fields | Effect |
+| --- | --- | --- |
+| `setStep` | `step: number` (`1` – `6`) | Moves to a setup step. |
+| `setSetupMusic` | `enabled: boolean` | Starts or fades out setup background music and advances to step 3. |
+| `completeSetup` | | Marks `SetupCompleted` as `true` and moves to the tutorial prompt (step 6). |
+| `startTutorial` | | Closes the setup window and begins the interactive tutorial. |
+| `advanceTutorial` | | Advances from the desktop input stage (stage 6) to stage 7. |
+| `skip` / `dismiss` / `finishTutorial` | | Marks `SetupCompleted` as `true`, closes setup and tutorial, and fades out setup music. |
+
+<Example>
+
+```js
+send('SetupAction', { jsonData: { action: 'skip' } });
+```
+
+```cs
+await Send("SetupAction", new { action = "skip" });
+```
+
+</Example>
+
+### UpdateTutorialTargetRect <Beta /> [#updatetutorialtargetrect]
+<CommandMeta jsonData="{ surface, stage, u, v }" />
+
+Reports a normalized UV target point (`0` – `1`) on `"Wrist"` or `"WindowToolbar"` for tutorial stage `0` – `9` so the tutorial callout arrow points at that control.
+
 ### Log
 <CommandMeta rawData="message" />
 
