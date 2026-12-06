@@ -75,20 +75,21 @@ Use a port number between `20000` and `49150`. Ports outside this range may conf
 
 ## Browser Cache
 
-In rare cases, UI panels or the in-VR web browser can stop responding or render incorrectly because of a corrupted CEF browser cache. Clearing the `Browser` directory resets it (note that this also signs you out of websites in the in-VR browser).
+In rare cases, UI panels or the in-VR web browser can stop responding or render incorrectly because of a corrupted CEF browser cache. Clearing the `Browser/Default` directory resets it (note that this also signs you out of websites in the in-VR browser).
 
 1. Close XSOverlay.
-2. Delete the `Browser` directory for your platform:
+2. Delete the browser cache directory for your platform:
     - **Windows:**
       ```
-      %USERPROFILE%\AppData\LocalLow\Xiexe\XSOverlay\Browser
+      %USERPROFILE%\AppData\LocalLow\Xiexe\XSOverlay\Browser\Default
       ```
-    - **Steam Frame / Linux** (`$XDG_DATA_HOME/XSOverlay/Browser` if `XDG_DATA_HOME` is set):
+    - **SteamOS / Linux:**
       ```
-      /home/steamos/.local/share/XSOverlay/Browser
+      $XDG_DATA_HOME/XSOverlay/Browser/Default
       ```
+      (defaults to `~/.local/share/XSOverlay/Browser/Default`)
 3. Launch XSOverlay.
 
 <Callout>
-**Deprecated (`Vuplex.WebView`):** Older pre-CEF builds stored their browser cache in `%USERPROFILE%\AppData\LocalLow\Xiexe\XSOverlay\Vuplex.WebView`. Current builds use CEF and the `Browser` directory above instead.
+**Deprecated (`Vuplex.WebView`):** Older pre-CEF builds stored their browser cache in `%USERPROFILE%\AppData\LocalLow\Xiexe\XSOverlay\Vuplex.WebView`. Current builds use CEF and the `Browser/Default` directory above instead.
 </Callout>
