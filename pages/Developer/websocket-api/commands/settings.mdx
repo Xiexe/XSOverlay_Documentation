@@ -5,6 +5,8 @@
 
 Changes a global setting. `internalName` is a key from [`RequestGetSettings`](#requestgetsettings). `value` is always a string, such as `"true"`, `"0.5"`, or a dropdown option index like `"2"`.
 
+`AccentColor` takes `"#RRGGBB"`, `"#RGB"`, or `"r,g,b"` with each channel `0` – `1`, and `UITheme` takes a theme `Id` from [`RequestThemeList`](#requestthemelist). Sending `ReloadTheme` as the `internalName` rescans the installed UI themes and sends [`UpdateThemeList`](#requestthemelist) and [`UpdateTheme`](#requestthemeupdate) to subscribers. Sending `ResetSetup` resets `SetupCompleted` to `false`, exits Layout Mode and Settings, and reopens the first-run setup wizard.
+
 <Example>
 
 ```js
@@ -51,6 +53,8 @@ Percent sliders are `0` – `1`, and dropdowns are the option's index:
 
 `AccentColor` is `{ r, g, b, a }`. `NotificationOffsets`, `WristOffsets` and `WristRotation` are `{ x, y, z }`. `WristToolbarButtons` maps each button name to `true` or `false`.
 
+`UITheme` is a theme `Id` from [`RequestThemeList`](#requestthemelist), `AllowThemeScripts` lets that theme run its script, and `SetupCompleted` (`boolean`) tracks whether the first-run setup flow has been completed or skipped.
+
 ### RequestThemeUpdate
 <CommandMeta response="UpdateTheme" />
 
@@ -75,8 +79,10 @@ await Send("RequestThemeUpdate");
 
 ```ts filename="Response"
 {
-  ThemeType: number     // 0 None, 1 Standard, 2 Media
+  ThemeType: number       // 0 None, 1 Standard, 2 Media
   UseMediaTheme: boolean
+  IsDark: boolean
+  AdaptiveColor: number   // 0 – 1
   Hi: string
   Mid: string
   Dark: string
@@ -86,7 +92,69 @@ await Send("RequestThemeUpdate");
   Confirm: string
   Accent: string
   AccentBright: string
+  UITheme: UITheme
 }
+```
+
+`UITheme` is the active UI theme. Its paths start with `/themes/` and are served on the UI port, `42071` by default. `Script` is only set when the theme has one and `AllowThemeScripts` is on.
+
+```ts filename="UITheme"
+{
+  Id: string
+  Name: string
+  Revision: number                  // Increases each time themes are reloaded
+  SharedCss: string | null          // Applied to every UI surface
+  Surfaces: Record<string, string>  // A stylesheet per UI surface
+  Script: string | null
+  ScriptsAllowed: boolean
+  Icons: {
+    FontFamily: string
+    FontUrl: string | null
+    FontFormat: string | null
+    FontWeight: string | null
+    FontStyle: string | null
+    FontVariationSettings: string | null
+    Scale: number | null
+    VerticalAlign: string | null
+    Map: Record<string, string>
+  } | null
+}
+```
+
+### RequestThemeList [#requestthemelist]
+<CommandMeta response="UpdateThemeList" />
+
+Every installed UI theme, `Default` first.
+
+<Example>
+
+```js
+on('UpdateThemeList', (themes) => {
+  for (const theme of themes) console.log(theme.Id, theme.Name);
+});
+send('RequestThemeList');
+```
+
+```cs
+On("UpdateThemeList", (themes, _) =>
+{
+    foreach (var theme in themes.EnumerateArray())
+        Console.WriteLine($"{theme.GetProperty("Id")} {theme.GetProperty("Name")}");
+});
+await Send("RequestThemeList");
+```
+
+</Example>
+
+```ts filename="Response"
+{
+  Id: string
+  Name: string
+  Author: string
+  Version: string
+  Description: string
+  HasScript: boolean
+}[]
 ```
 
 ### RequestUpdatedLanguageList

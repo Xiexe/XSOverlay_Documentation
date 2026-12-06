@@ -1,5 +1,5 @@
-import { Callout } from 'nextra/components'
 import overlaySettingsImage from '../../img/ui/overlay-settings-annotated.png'
+import overlaySourcePickerImage from '../../img/ui/overlay-source-picker.png'
 import overlayToolbarImage from '../../img/ui/overlay-toolbar-annotated.png'
 
 {/* page: overlays */}
@@ -13,11 +13,23 @@ Each overlay has its own toolbar while [Layout Mode](/getting-started/layout-mod
 
 | Button | Action |
 | --- | --- |
+| Windows | Shows the current display or app; select it to open the [Source List](#source-list). |
 | Settings | Opens the [overlay's settings](#overlay-settings). |
-| Windows | Chooses the window or monitor the overlay captures. |
 | Delete | Removes the overlay. |
 
-## Resize Handles <Beta /> [#resize-handles]
+When modifiers such as [Pin](#pin), [Auto Hide](#auto-hide), [Lock](#lock), [Block Input](#block-input), or a device [Tracking Space](#tracking-space) are enabled, their icons appear in a tray directly beneath the toolbar.
+
+## Source List
+
+Select the source button on an overlay's [toolbar](#overlay-toolbar) to choose which display or window the overlay captures.
+
+<Screenshot image={overlaySourcePickerImage} alt="Overlay source list showing displays and open windows" />
+
+- The highlighted entry is the current source; select any display or window to switch immediately.
+- Selecting a minimized window automatically restores it so capture starts right away.
+- On a [Steam Frame](/steam-frame/overlays#source-list), this list also combines displays and windows from your paired PCs with a host filter at the top.
+
+## Resize Handles
 
 Point just outside an overlay's edge and a handle appears along that side, wrapping around the corner as you get close to it. Point at the handle, pull the trigger, and drag outward to enlarge the overlay or inward to shrink it. The overlay scales around its center and keeps its shape.
 
@@ -25,79 +37,38 @@ Locked overlays, a locked keyboard, and the wrist overlay (when [Allow Movement]
 
 ## Overlay Settings
 
-Open an overlay's settings with the Settings button on its [toolbar](#overlay-toolbar).
-
-<Callout type="info">
-If you're on the beta branch, this window may look different. See [Steam Frame overlays](/steam-frame/overlays#overlay-settings) for details.
-</Callout>
+Open an overlay's settings with the **Settings** button on its [toolbar](#overlay-toolbar).
 
 <Screenshot image={overlaySettingsImage} alt="Overlay settings" />
 
 {/* section: Modifiers */}
-## Modifiers
+### Modifiers
 
-{/* setting: Pin */}
-### Pin
-<SettingMeta default="Off" />
+| Name | Icon | Default | Description |
+| --- | --- | --- | --- |
+| <span id="pin" />**Pin** | <ModifierIcon name="pin" inline /> | Off | Keeps the overlay visible when [Layout Mode](/getting-started/layout-mode) is closed. |
+| <span id="auto-hide" />**Auto Hide** | <ModifierIcon name="autoHide" inline /> | Off | Hides the overlay when you look away from it, based on the [Overlay Clip Angle](/settings/overlays#overlay-clip-angle), similar to the wrist overlay. |
+| <span id="lock" />**Lock** | <ModifierIcon name="lock" inline /> | Off | Prevents all interaction with the overlay, including grabbing and clicking. |
+| <span id="block-input" />**Block Input** | <ModifierIcon name="blockInput" inline /> | Off | Prevents mouse input on the overlay. |
 
-Keeps the overlay visible when [Layout Mode](/getting-started/layout-mode) is closed.
+{/* section: TrackingSpace */}
+### Tracking Space
 
-{/* setting: AutoHide */}
-### Auto Hide
-<SettingMeta default="Off" />
+Chooses what the overlay is attached to. **HMD**, **Left**, and **Right** display your connected SteamVR headset and controller icons.
 
-Hides the overlay when you look away from it, based on the [Overlay Clip Angle](/settings/overlays#overlay-clip-angle), similar to the wrist overlay.
-
-{/* setting: Lock */}
-### Lock
-<SettingMeta default="Off" />
-
-Prevents all interaction with the overlay, including grabbing and clicking.
-
-{/* setting: BlockInput */}
-### Block Input
-<SettingMeta default="Off" />
-
-Prevents mouse input on the overlay.
+| Name | Icon | Default | Description |
+| --- | --- | --- | --- |
+| **World** | <ModifierIcon name="world" inline /> | Default | Stays in place in your play space. |
+| **HMD** | <ModifierIcon name="hmd" inline /> | | Follows your head. |
+| **Left** | <ModifierIcon name="controllerLeft" inline /> | | Follows your left controller. |
+| **Right** | <ModifierIcon name="controllerRight" inline /> | | Follows your right controller. |
 
 {/* section: Settings */}
-## Settings
+### Settings
 
-{/* setting: TrackingSpace */}
-### Tracking Space
-<SettingMeta default="World" />
-
-What the overlay is attached to.
-
-- **World**: stays in place in your play space.
-- **HMD**: follows your head.
-- **Right Controller** / **Left Controller**: follows that controller.
-
-{/* setting: Brightness */}
-### Brightness
-<SettingMeta default="100%" range="0% – 100%" />
-
-How bright the overlay is.
-
-{/* setting: Opacity */}
-### Opacity
-<SettingMeta default="100%" range="0% – 100%" />
-
-The overlay's opacity.
-
-{/* setting: MaxFPS */}
-### Max FPS
-<SettingMeta default="60 FPS" range="1 FPS – 144 FPS" />
-
-The frame rate the overlay updates at while active.
-
-{/* setting: MinFPS */}
-### Min FPS
-<SettingMeta default="60 FPS" range="1 FPS – 144 FPS" />
-
-The frame rate the overlay updates at while inactive.
-
-{/* setting: CaptureSelect */}
-### Capture
-
-The window or monitor this overlay shows. Select it to pick another; the [Windows](#overlay-toolbar) button on the overlay's toolbar opens the same list.
+| Name | Icon | Default | Description |
+| --- | --- | --- | --- |
+| <span id="brightness" />**Brightness** | <ModifierIcon name="brightness" inline /> | 100% (`0% – 100%`) | How bright the overlay is. |
+| <span id="opacity" />**Opacity** | <ModifierIcon name="opacity" inline /> | 100% (`0% – 100%`) | The overlay's opacity. |
+| <span id="min-fps" />**Min FPS** | | 30 FPS (`1 – 144 FPS`) | The frame rate the overlay updates at while inactive. |
+| <span id="max-fps" />**Max FPS** | | 60 FPS (`1 – 144 FPS`) | The frame rate the overlay updates at while active. |

@@ -1,0 +1,56 @@
+import { Callout } from 'nextra/components'
+
+# OSC
+
+XSOverlay sends Open Sound Control (OSC) messages over UDP so external applications such as VRChat can react to your battery levels, wrist visibility, keyboard, and Layout Mode state. By default, XSOverlay sends OSC messages to port `9000` and listens on port `9001`.
+
+## Configuration
+
+OSC settings live in `[XSOverlay install]/SharedAssets/Plugins/Config/ExternalMessageAPIConfig.json` (or a custom file passed with `--config <file>`).
+
+```json copy filename="ExternalMessageAPIConfig.json"
+{
+  "UdpPort": 42069,
+  "WebSocketPort": 42070,
+  "OscSendPort": 9000,
+  "OscListenPort": 9001,
+  "OscOutputPath": "/avatar/parameters/"
+}
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `OscSendPort` | `9000` | The UDP port XSOverlay sends OSC messages to. |
+| `OscListenPort` | `9001` | The UDP port XSOverlay listens on for incoming OSC messages. |
+| `OscOutputPath` | `/avatar/parameters/` | The base OSC address prefixed to every outgoing parameter name. |
+
+Restart XSOverlay after changing this file.
+
+<Callout>
+If you change the ports, pick a value between `20000` and `49150` to avoid conflicts with ports reserved by your operating system or other services.
+</Callout>
+
+## Parameters
+
+Each parameter is sent to `<OscOutputPath><Parameter>` (for example `/avatar/parameters/hmdBattery`). Battery parameters update every 5 seconds; state parameters send whenever their state changes.
+
+| Parameter | Type | Values | Description |
+| --- | --- | --- | --- |
+| `hmdBattery` | Float | `0` – `1` | Headset battery level. |
+| `leftControllerBattery` | Float | `0` – `1` | Left controller battery level. |
+| `rightControllerBattery` | Float | `0` – `1` | Right controller battery level. |
+| `averageControllerBattery` | Float | `0` – `1` | Average battery level across left and right controllers. |
+| `averageTrackerBattery` | Float | `0` – `1` | Average battery level across connected trackers. |
+| `isOverlayOpen` | Boolean | `true` / `false` | `true` while [Layout Mode](/getting-started/layout-mode) is open. |
+| `isKeyboardOpen` | Boolean | `true` / `false` | `true` while the [keyboard](/getting-started/keyboard) is open. |
+| `isWristVisible` | Boolean | `true` / `false` | `true` while the [wrist overlay](/getting-started/wrist-overlay) is visible. |
+
+## VRChat (OSCQuery) [#vrchat-oscquery]
+
+While VRChat is running, XSOverlay discovers it automatically using [OSCQuery](https://github.com/Vidvox/OSCQueryProposal), so these features work without manual port setup:
+
+- **Chatbox**: The [keyboard](/getting-started/keyboard) can send text directly to your VRChat chatbox (up to 144 characters) instead of the focused desktop window.
+- **Microphone**: Speech-to-text automatically mutes your VRChat microphone while listening and restores its previous mute state when finished.
+- **Steam Frame**: When XSOverlay runs on a [Steam Frame](/steam-frame/streaming) paired with your PC, OSC parameters and VRChat chatbox messages are forwarded through the Streaming Host automatically.
+
+For more information on the OSC protocol, see the [OSC documentation](https://opensoundcontrol.org/introduction-osc).

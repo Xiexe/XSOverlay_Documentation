@@ -4,6 +4,8 @@
 
 Presses the matching Windows media key.
 
+On a [Steam Frame](/steam-frame/streaming), these control the active player. To control another, send its source `id` from [`UpdateMediaPlayer`](#requestmediaplayerupdate) as `rawData`.
+
 <Example>
 
 ```js
@@ -66,5 +68,27 @@ await Send("RequestMediaPlayerUpdate");
   albumArt: string          // base64 image
   applicationName: string
   playbackStatus: string
+}
+```
+
+On a [Steam Frame](/steam-frame/streaming), the response also lists every player on the Frame and on paired PCs:
+
+```ts filename="Steam Frame"
+{
+  albumTitle: string | null
+  activeSourceId: string | null
+  sources: {
+    id: string                // local:<player> on the Frame, remote:<PC> on a paired PC
+    host: string              // Steam Frame, or the paired PC's name
+    isRemote: boolean
+    quality?: string          // Paired PCs only
+    title: string
+    artist: string
+    album: string
+    albumTitle: string | null
+    albumArt: string
+    applicationName: string
+    playbackStatus: string
+  }[]
 }
 ```

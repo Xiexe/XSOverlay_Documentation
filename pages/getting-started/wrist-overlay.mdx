@@ -1,4 +1,6 @@
 import wristImage from '../../img/ui/wrist-annotated.png'
+import mediaPlayersImage from '../../img/ui/wrist-media-players-annotated.png'
+import dashboardHiddenImage from '../../img/ui/wrist-dashboard-hidden.png'
 
 # Wrist Overlay
 
@@ -15,4 +17,25 @@ The wrist overlay sits on the back of your left hand. To put it on your right ha
 | Performance | Shows or hides CPU, GPU, memory and frame time stats. |
 | Now playing | The track playing on your PC. |
 | Media controls | Previous, play/pause, and next. |
-| Battery | Battery levels of your connected controllers and trackers. Hover to see each device's estimated time remaining, and click to switch between percentages and time remaining. See [Battery Widget](/settings/wrist#battery-widget). |
+| Battery | Battery levels of your connected controllers, trackers, and headset (when it has a battery). Hover to see each device's estimated time remaining, and click to switch between percentages and time remaining. See [Battery Widget](/settings/wrist#battery-widget). |
+
+## Steam Frame Media Players [#steam-frame-media-players]
+
+On a [Steam Frame](/steam-frame/streaming), the media player includes every player on the Frame and on your [paired PCs](/steam-frame/pairing). With more than one:
+
+<Screenshot image={mediaPlayersImage} alt="Wrist media player with several players" />
+
+| Element | Description |
+| --- | --- |
+| Source | Where the shown player is: the Steam Frame or the PC's name, the app, and the PC's signal. |
+| Swap source | Switches to the previous or next player. Scrolling over the media player also switches. |
+| Media controls | Control the shown player. |
+| Media Player button | A bar for each player. The shown player's bar uses your accent color; other players that are playing pulse. |
+
+The media player follows the player that's playing until you pick one with Swap source. It stays on your pick while that player is open.
+
+## SteamVR Dashboard Open [#steamvr-dashboard-open]
+
+While the SteamVR Dashboard is open, XSOverlay hides its overlays and disables pointer interaction so it doesn't interfere with SteamVR. Your wrist overlay switches to an **XSOverlay is Hidden** status card displaying the time, date, and a prompt to close the SteamVR Dashboard to resume using XSOverlay.
+
+<Screenshot image={dashboardHiddenImage} alt="Wrist overlay showing XSOverlay is Hidden while the SteamVR Dashboard is open" />

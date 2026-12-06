@@ -1,7 +1,11 @@
-{/* Beta only: this page isn't in the stable settings schema yet, so settings:sync leaves it alone. */}
-# Audio <Beta />
+import audioImage from '../../img/ui/audio.png'
 
-## Sound Effects
+{/* Beta only: this page isn't in the stable settings schema yet, so settings:sync leaves it alone. */}
+# Audio
+
+<Screenshot image={audioImage} alt="Audio settings" />
+
+## User Interface
 
 ### UI Sounds
 <SettingMeta default="On" />
@@ -13,12 +17,33 @@ Plays sounds when you press buttons and when XSOverlay starts.
 
 How loud UI sounds are.
 
+## Keyboard
+
 ### Keyboard Sounds
 <SettingMeta default="On" />
 
-The same setting as [Typing Sounds](/settings/keyboard#typing-sounds) in Keyboard settings.
+Plays a sound for each key press. Mirrors [Typing Sounds](/settings/keyboard#typing-sounds) in Keyboard settings.
 
 ### Keyboard Volume
 <SettingMeta default="100%" range="0% – 100%" />
 
-How loud typing sounds are.
+How loud typing sounds are. Mirrors [Keyboard Volume](/settings/keyboard#keyboard-volume) in Keyboard settings.
+
+### Keyboard Sound Pack
+<SettingMeta default="Default" />
+
+The sound pack used for typing sounds. Mirrors [Sound Pack](/settings/keyboard#sound-pack) in Keyboard settings. See [Keyboard Sound Packs](/Developer/Soundpacks/keyboard) to make your own.
+
+## Alerts
+
+### Low Battery Sound
+<SettingMeta default="On" />
+
+Plays a sound when a tracked device's battery drops below the low-battery threshold. Mirrors [Low Battery Sound](/settings/general#low-battery-sound) in General settings.
+
+## Voice
+
+### Microphone
+<SettingMeta default="System Default" />
+
+The microphone used for speech to text. Mirrors [Microphone](/settings/keyboard#microphone) in Keyboard settings.

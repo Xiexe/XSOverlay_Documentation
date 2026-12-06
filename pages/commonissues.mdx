@@ -54,14 +54,14 @@ Add exceptions for both executables and the ports they use. If you've [changed t
 
 | Executable | Location | Ports |
 | --- | --- | --- |
-| `XSOverlay.exe` | Root of the installation directory | `UDP` `42069` for the [UDP Notification API](/Developer/legacy-udp-notifications), `TCP` `42070` for the [WebSocket API](/Developer/websocket-api/overview), `TCP` `42071` for its UI |
-| `XSOverlay Media Manager.exe` | `[XSOverlay install]/XSOverlay_Data/StreamingAssets/Modules/Media Manager/` | Connects to `TCP` `42070` |
+| `XSOverlay.exe` | `[XSOverlay install]/Modules/ApplicationCore/` | `UDP` `42069` for the [UDP Notification API](/Developer/legacy-udp-notifications), `TCP` `42070` for the [WebSocket API](/Developer/websocket-api/overview), `TCP` `42071` for its UI |
+| `XSOverlay Media Manager.exe` | `[XSOverlay install]/Modules/Media Manager/` | Connects to `TCP` `42070` |
 
 The installation directory is typically in your Steam folder.
 
 ## Port Bindings
 
-If XSOverlay can't bind to its ports, change them in `ExternalMessageAPIConfig.json` in `[XSOverlay install]/XSOverlay_Data/StreamingAssets/Plugins/Config/`.
+If XSOverlay can't bind to its ports, change them in `ExternalMessageAPIConfig.json` in `[XSOverlay install]/SharedAssets/Plugins/Config/`.
 
 | Option | Description | Default Value |
 | --- | --- | --- |
@@ -73,16 +73,19 @@ XSOverlay uses both `WebSocketPort` and `WebSocketPort + 1`. For example, if set
 Use a port number between `20000` and `49150`. Ports outside this range may conflict with ports reserved by your operating system or other services.
 </Callout>
 
-## Vuplex.WebView Cache
+## Browser Cache
 
-In rare cases, some interfaces or interactions break because of the Vuplex WebView cache. Clearing the cache fixes this.
+In rare cases, UI panels or the in-VR web browser can stop responding or render incorrectly because of a corrupted CEF browser cache. Clearing the `Browser/Default` directory resets it (note that this also signs you out of websites in the in-VR browser).
 
 1. Close XSOverlay.
-2. Open the following directory in File Explorer:
-    ```
-    %USERPROFILE%\AppData\LocalLow\Xiexe\XSOverlay\
-    ```
-3. Delete the `Vuplex.WebView` directory.
-4. Launch XSOverlay.
-
-![Vuplex.WebView cache directory](../img/XSOCache.png)
+2. Delete the browser cache directory for your platform:
+    - **Windows:**
+      ```
+      %USERPROFILE%\AppData\LocalLow\Xiexe\XSOverlay\Browser\Default
+      ```
+    - **SteamOS / Linux:**
+      ```
+      $XDG_DATA_HOME/XSOverlay/Browser/Default
+      ```
+      (defaults to `~/.local/share/XSOverlay/Browser/Default`)
+3. Launch XSOverlay.

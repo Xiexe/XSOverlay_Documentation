@@ -1,7 +1,7 @@
 import hostPairImage from '../../img/ui/streaming-host-pair.png'
 import hostPairedImage from '../../img/ui/streaming-host-paired-annotated.png'
 
-# Pairing <Beta />
+# Pairing
 
 <Screenshot image={hostPairImage} alt="XSOverlay Streaming Host pairing window" />
 
@@ -32,3 +32,13 @@ Once paired, the Streaming Host shows your headset and its connection quality.
 | Allow administrator permissions | Lets the Streaming Host control windows running as administrator. The Streaming Host restarts and Windows asks for permission. |
 
 Closing the window keeps the Streaming Host running in the Windows tray. Right-click the tray icon and select **Exit** to stop it.
+
+## Troubleshooting
+
+If XSOverlay has issues running or displaying properly on your Steam Frame, check its Steam installation settings:
+
+1. Open the SteamVR Dashboard and close XSOverlay.
+2. Click the **Settings** button on the right to configure the installation.
+3. Click **Properties** in the list.
+4. Click **Compatibility** and ensure **Steam Linux Runtime 4.0** is selected (it should be the default).
+5. Navigate to **Performance** and ensure **Foveated Rendering** and **Renderpass Optimizations** are disabled.

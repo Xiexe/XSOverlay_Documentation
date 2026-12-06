@@ -35,6 +35,12 @@ The keyboard's opacity.
 
 Plays a sound for each key press.
 
+{/* Beta only: not in the stable settings schema yet, so it lives in KeyboardTypingSounds's prose to survive settings:sync. */}
+### Keyboard Volume [#keyboard-volume]
+<SettingMeta default="100%" range="0% – 100%" />
+
+How loud typing sounds are. Mirrors [Keyboard Volume](/settings/audio#keyboard-volume) in Audio settings.
+
 {/* setting: KeyboardSoundpackIndex */}
 ### Sound Pack
 <SettingMeta default="Default" />
@@ -51,7 +57,7 @@ The sound pack used for typing sounds. See [Keyboard Sound Packs](/Developer/Sou
 The microphone used for speech to text.
 
 {/* Beta only: not in the stable settings schema yet, so it lives in Microphone's prose to survive settings:sync. */}
-### Speech Processing <Beta /> [#speech-processing]
+### Speech Processing [#speech-processing]
 <SettingMeta default="CPU" options="CPU, GPU" />
 
 Runs speech to text on your CPU or GPU.
