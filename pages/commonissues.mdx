@@ -73,16 +73,22 @@ XSOverlay uses both `WebSocketPort` and `WebSocketPort + 1`. For example, if set
 Use a port number between `20000` and `49150`. Ports outside this range may conflict with ports reserved by your operating system or other services.
 </Callout>
 
-## Vuplex.WebView Cache
+## Browser Cache
 
-In rare cases, some interfaces or interactions break because of the Vuplex WebView cache. Clearing the cache fixes this.
+In rare cases, UI panels or the in-VR web browser can stop responding or render incorrectly because of a corrupted CEF browser cache. Clearing the `Browser` directory resets it (note that this also signs you out of websites in the in-VR browser).
 
 1. Close XSOverlay.
-2. Open the following directory in File Explorer:
-    ```
-    %USERPROFILE%\AppData\LocalLow\Xiexe\XSOverlay\
-    ```
-3. Delete the `Vuplex.WebView` directory.
-4. Launch XSOverlay.
+2. Delete the `Browser` directory for your platform:
+    - **Windows:**
+      ```
+      %USERPROFILE%\AppData\LocalLow\Xiexe\XSOverlay\Browser
+      ```
+    - **Steam Frame / Linux** (`$XDG_DATA_HOME/XSOverlay/Browser` if `XDG_DATA_HOME` is set):
+      ```
+      /home/steamos/.local/share/XSOverlay/Browser
+      ```
+3. Launch XSOverlay.
 
-![Vuplex.WebView cache directory](../img/XSOCache.png)
+<Callout>
+**Deprecated (`Vuplex.WebView`):** Older pre-CEF builds stored their browser cache in `%USERPROFILE%\AppData\LocalLow\Xiexe\XSOverlay\Vuplex.WebView`. Current builds use CEF and the `Browser` directory above instead.
+</Callout>

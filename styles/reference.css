@@ -457,7 +457,6 @@ article table.nx-block {
   --ctrl-border-hover: hsl(var(--nextra-primary-hue) 10% 50% / 0.34);
   --ctrl-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
   --ctrl-stage-glow: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.1);
-  --ctrl-svg-filter: invert(1) brightness(0.18);
   --ctrl-dot-stroke: #ffffff;
   --ctrl-text: inherit;
   --ctrl-text-muted: rgba(17, 24, 39, 0.72);
@@ -493,7 +492,6 @@ article table.nx-block {
   --ctrl-border-hover: rgba(255, 255, 255, 0.18);
   --ctrl-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
   --ctrl-stage-glow: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 45% / 0.12);
-  --ctrl-svg-filter: none;
   --ctrl-dot-stroke: #111111;
   --ctrl-text: inherit;
   --ctrl-text-muted: rgba(244, 244, 245, 0.78);
@@ -567,8 +565,12 @@ article table.nx-block {
   max-width: 46%;
   object-fit: contain;
   opacity: 0.88;
-  filter: var(--ctrl-svg-filter);
+  filter: invert(1) brightness(0.18);
   transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.dark .controller-card__svg {
+  filter: none;
 }
 
 .controller-card:hover .controller-card__svg {
@@ -656,16 +658,33 @@ article table.nx-block {
   background: radial-gradient(ellipse at 50% 45%, var(--ctrl-stage-glow) 0%, transparent 70%);
 }
 
+.controller-diagram__canvas {
+  position: relative;
+  max-width: 100%;
+}
+
 .controller-diagram__svg {
+  position: relative;
   display: block;
   width: 100%;
-  max-height: 24rem;
-  height: auto;
+  height: 100%;
   overflow: visible;
 }
 
 .controller-diagram__artwork {
-  filter: var(--ctrl-svg-filter);
+  position: absolute;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: invert(1) brightness(0.18);
+}
+
+.dark .controller-diagram__artwork {
+  filter: none;
+}
+
+.controller-diagram__artwork--mirrored {
+  transform: scaleX(-1);
 }
 
 .controller-diagram__pin {

@@ -137,103 +137,107 @@ export function ControllerDiagram({ controllers }: ControllerDiagramProps) {
             </div>
 
             <div className="controller-diagram__stage">
-              <svg
-                viewBox={`0 0 ${stageW} ${stageH}`}
-                className="controller-diagram__svg"
-                role="img"
-                aria-label={`${side.title} binding diagram`}
+              <div
+                className="controller-diagram__canvas"
+                style={{
+                  aspectRatio: `${stageW} / ${stageH}`,
+                  width: `min(100%, calc(24rem * ${stageW} / ${stageH}))`,
+                }}
               >
-                <g
-                  transform={
-                    side.mirror
-                      ? `translate(${imgX * 2 + imgW}, 0) scale(-1, 1)`
-                      : undefined
-                  }
+                <img
+                  src={side.svgSrc}
+                  alt=""
+                  aria-hidden="true"
+                  className={`controller-diagram__artwork${
+                    side.mirror ? ' controller-diagram__artwork--mirrored' : ''
+                  }`}
+                  style={{
+                    left: `${(imgX / stageW) * 100}%`,
+                    top: `${(imgY / stageH) * 100}%`,
+                    width: `${(imgW / stageW) * 100}%`,
+                    height: `${(imgH / stageH) * 100}%`,
+                    opacity: hasAnyHighlight ? 0.78 : 0.92,
+                  }}
+                />
+                <svg
+                  viewBox={`0 0 ${stageW} ${stageH}`}
+                  className="controller-diagram__svg"
+                  role="img"
+                  aria-label={`${side.title} binding diagram`}
                 >
-                  <image
-                    href={side.svgSrc}
-                    x={imgX}
-                    y={imgY}
-                    width={imgW}
-                    height={imgH}
-                    preserveAspectRatio="xMidYMid meet"
-                    className="controller-diagram__artwork"
-                    opacity={hasAnyHighlight ? 0.78 : 0.92}
-                  />
-                </g>
+                  {side.pins.map((pin) => {
+                    const pinKey = `${sKey}:${pin.id}`
+                    const tone = TONE_STYLES[pin.tone ?? 'overlay']
+                    const highlighted = isPinHighlighted(pinKey)
+                    const dimmed = hasAnyHighlight && !highlighted
+                    const ax = toStageX(pin.x)
+                    const ay = toStageY(pin.y)
+                    const lx = toStageX(pin.labelX)
+                    const ly = toStageY(pin.labelY)
+                    const pillW = Math.max(26, pin.badge.length * 7.6 + 14)
+                    const pillH = 24
 
-                {side.pins.map((pin) => {
-                  const pinKey = `${sKey}:${pin.id}`
-                  const tone = TONE_STYLES[pin.tone ?? 'overlay']
-                  const highlighted = isPinHighlighted(pinKey)
-                  const dimmed = hasAnyHighlight && !highlighted
-                  const ax = toStageX(pin.x)
-                  const ay = toStageY(pin.y)
-                  const lx = toStageX(pin.labelX)
-                  const ly = toStageY(pin.labelY)
-                  const pillW = Math.max(26, pin.badge.length * 7.6 + 14)
-                  const pillH = 24
-
-                  return (
-                    <g
-                      key={pin.id}
-                      className={`controller-diagram__pin${
-                        dimmed ? ' controller-diagram__pin--dimmed' : ''
-                      }`}
-                      onMouseEnter={() => setHoveredPinKey(pinKey)}
-                      onMouseLeave={() => setHoveredPinKey(null)}
-                    >
-                      <title>{pin.control}</title>
-                      <line
-                        x1={ax}
-                        y1={ay}
-                        x2={lx}
-                        y2={ly}
-                        stroke={tone.stroke}
-                        strokeWidth={highlighted ? 2.4 : 1.6}
-                        strokeDasharray={highlighted ? undefined : '3 3'}
-                        strokeOpacity={highlighted ? 0.95 : 0.72}
-                      />
-
-                      {highlighted ? (
-                        <circle cx={ax} cy={ay} r={11} fill={tone.glow} />
-                      ) : null}
-
-                      <circle
-                        cx={ax}
-                        cy={ay}
-                        r={highlighted ? 5.5 : 4.2}
-                        fill={tone.fill}
-                        stroke="var(--ctrl-dot-stroke)"
-                        strokeWidth={1.8}
-                      />
-
-                      <rect
-                        x={lx - pillW / 2}
-                        y={ly - pillH / 2}
-                        width={pillW}
-                        height={pillH}
-                        rx={12}
-                        fill={tone.badgeBg}
-                        stroke={tone.badgeBorder}
-                        strokeWidth={highlighted ? 2 : 1.4}
-                      />
-
-                      <text
-                        x={lx}
-                        y={ly + 4}
-                        textAnchor="middle"
-                        fill={tone.badgeText}
-                        fontSize="11"
-                        fontWeight="700"
-                        fontFamily="ui-sans-serif, system-ui, sans-serif"
+                    return (
+                      <g
+                        key={pin.id}
+                        className={`controller-diagram__pin${
+                          dimmed ? ' controller-diagram__pin--dimmed' : ''
+                        }`}
+                        onMouseEnter={() => setHoveredPinKey(pinKey)}
+                        onMouseLeave={() => setHoveredPinKey(null)}
                       >
-                        {pin.badge}
-                      </text>
-                    </g>
-                  )
-                })}
-              </svg>
+                        <title>{pin.control}</title>
+                        <line
+                          x1={ax}
+                          y1={ay}
+                          x2={lx}
+                          y2={ly}
+                          stroke={tone.stroke}
+                          strokeWidth={highlighted ? 2.4 : 1.6}
+                          strokeDasharray={highlighted ? undefined : '3 3'}
+                          strokeOpacity={highlighted ? 0.95 : 0.72}
+                        />
+
+                        {highlighted ? (
+                          <circle cx={ax} cy={ay} r={11} fill={tone.glow} />
+                        ) : null}
+
+                        <circle
+                          cx={ax}
+                          cy={ay}
+                          r={highlighted ? 5.5 : 4.2}
+                          fill={tone.fill}
+                          stroke="var(--ctrl-dot-stroke)"
+                          strokeWidth={1.8}
+                        />
+
+                        <rect
+                          x={lx - pillW / 2}
+                          y={ly - pillH / 2}
+                          width={pillW}
+                          height={pillH}
+                          rx={12}
+                          fill={tone.badgeBg}
+                          stroke={tone.badgeBorder}
+                          strokeWidth={highlighted ? 2 : 1.4}
+                        />
+
+                        <text
+                          x={lx}
+                          y={ly + 4}
+                          textAnchor="middle"
+                          fill={tone.badgeText}
+                          fontSize="11"
+                          fontWeight="700"
+                          fontFamily="ui-sans-serif, system-ui, sans-serif"
+                        >
+                          {pin.badge}
+                        </text>
+                      </g>
+                    )
+                  })}
+                </svg>
+              </div>
             </div>
 
             <div className="controller-diagram__bindings">
