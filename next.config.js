@@ -14,6 +14,7 @@ const redirects = [
   ['/Developer/API/websockets/commands/:page', '/Developer/websocket-api/commands/:page'],
   ['/Developer/API/legacy_udp/notifications', '/Developer/legacy-udp-notifications'],
   ['/Developer/udp-notifications', '/Developer/legacy-udp-notifications'],
+  ['/Developer/themes', '/Developer/themes/overview'],
   ['/gettingstarted', '/getting-started/wrist-overlay'],
   ['/getting-started', '/getting-started/wrist-overlay'],
   ['/settings', '/settings/general'],

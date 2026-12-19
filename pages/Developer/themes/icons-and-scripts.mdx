@@ -1,0 +1,69 @@
+# Icons & Scripts
+
+## Custom Icon Fonts
+
+The `icons` block in [`theme.json`](manifest#themejson) swaps XSOverlay's icons for glyphs from your own font. Unmapped icons keep their built-in glyph.
+
+| Field | Description |
+| --- | --- |
+| `fontFamily` | Required. The font's CSS name. |
+| `fontFile` | A `.woff2`, `.woff`, `.ttf` or `.otf` inside the theme folder. Omit if your CSS already declares the font. |
+| `fontCss` | Optional CSS stylesheet inside the theme folder so `map` values can reference icon class names instead of hex escapes. |
+| `fontFormat` | Inferred from `fontFile` when omitted. |
+| `fontWeight`, `fontStyle` | Default to `normal`. |
+| `fontVariationSettings` | Settings for a variable font. |
+| `scale` | Glyph size multiplier, `0.5` – `2.0`. |
+| `verticalAlign` | CSS `vertical-align` value. |
+| `map` | Required. Key-to-glyph remap table. |
+
+### `map` Keys and Values
+
+**Keys:**
+
+- `bi-<name>`: Bootstrap Icons (`bi-gear-fill`)
+- `material:<name>`: Material Icons (`material:do_not_touch`)
+- `social:<name>`: social icons
+
+**Values:**
+
+- Icon class name from `fontCss` (`"mgc_settings_3_fill"` or `".mgc_settings_3_fill"`)
+- CSS hex escape (`"\\f32c"`)
+- Unicode code point (`"U+F32C"`)
+- Raw characters or ligature text (`"settings"`)
+
+Both `Default` and `SoftMatte` map a full set using MingCute; `504` maps Bootstrap Icons to Material Icons ligatures.
+
+## SteamVR Device Icons
+
+Headset, controller and tracker icons come from SteamVR and render with a CSS mask on `.device-icon::before`. Because CSS `filter` runs before `mask-image` on the same element:
+
+- Set the **fill** (`background-color` or `background-image`) on `.device-icon::before`.
+- Apply **effects** (`filter`, such as drop shadows or outlines) on `.device-icon`.
+
+## Scripts
+
+Set `script` in `theme.json` to a JavaScript module inside the theme folder. It runs on each surface while [Allow Theme Scripts](/settings/theme#allow-theme-scripts) is on. Export `mount(ctx)` and return a cleanup function that undoes your changes when the theme changes or reloads.
+
+```js copy filename="theme.js"
+export function mount(ctx) {
+  // ctx.surface, ctx.root, ctx.theme
+  const stopTheme = ctx.onThemeChange(theme => {
+    // Dark or light, accent, adaptive color or media theme changed
+  });
+
+  const stopTiles = ctx.onComponent('tile', el => {
+    // Runs for each [data-xso-component="tile"] element, now and as they're added
+    return () => {
+      // Undo changes to this element
+    };
+  });
+
+  return () => {
+    stopTheme();
+    stopTiles();
+  };
+}
+```
+
+- `onComponent` accepts `*` or one of: `button`, `color-picker`, `description`, `divider`, `dropdown`, `remote-badge`, `section`, `segmented`, `slider`, `slider-card`, `tile`, `toggle`.
+- `ctx.theme` and the `xso:themechange` `CustomEvent` detail on `document` contain: `id`, `name`, `revision`, `surface`, `colorScheme`, `isDark`, `adaptiveColor`, `mediaTheme`, `colors`.

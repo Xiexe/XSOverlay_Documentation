@@ -1,0 +1,64 @@
+# Manifest & Surfaces
+
+## theme.json
+
+Every theme folder must contain a `theme.json` manifest:
+
+```json copy filename="theme.json"
+{
+  "id": "MyTheme",
+  "name": "My Theme",
+  "author": "Your Name",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "Short description shown for the theme.",
+  "sharedCss": "shared.css",
+  "surfaces": {
+    "wrist": "surfaces/wrist.css",
+    "settings": "surfaces/settings.css",
+    "window-toolbar": "surfaces/windowToolbar.css",
+    "window-settings": "surfaces/windowSettings.css",
+    "browser-address-bar": "surfaces/browserAddressBar.css",
+    "keyboard": "surfaces/keyboard.css",
+    "notification": "surfaces/notification.css",
+    "tooltip": "surfaces/tooltip.css",
+    "setup": "surfaces/setup.css",
+    "tutorial": "surfaces/tutorial.css"
+  },
+  "icons": {
+    "fontFamily": "CustomIcons",
+    "fontFile": "fonts/CustomIcons.woff2",
+    "fontCss": "fonts/CustomIcons.css",
+    "fontFormat": "woff2",
+    "fontWeight": "normal",
+    "fontStyle": "normal",
+    "scale": 1.0,
+    "map": {
+      "bi-gear-fill": "my_settings_icon",
+      "material:do_not_touch": "\\ee64"
+    }
+  },
+  "script": null
+}
+```
+
+- `id` defaults to the folder name when omitted; `name` defaults to `id`.
+- `sharedCss` loads on every surface.
+- Relative paths (`sharedCss`, `surfaces.*`, `script`, `icons.fontFile`, `icons.fontCss`) must point to existing files inside the theme folder; missing files or paths escaping the folder are ignored.
+
+## Surfaces
+
+Each key under `surfaces` styles one system page. While XSOverlay is running, open any link below on `http://localhost:42071` (`WebSocketPort + 1`) to preview your theme live in a desktop browser.
+
+| Surface | What it styles | Local URL |
+| --- | --- | --- |
+| `wrist` | The [wrist overlay](/getting-started/wrist-overlay): toolbars, media player, battery, layouts and performance stats | [Wrist/Wrist.html](http://localhost:42071/apps/UserInterface/Default/Wrist/Wrist.html) |
+| `settings` | The settings window | [Settings/Settings.html](http://localhost:42071/apps/UserInterface/Default/Settings/Settings.html) |
+| `window-toolbar` | Each overlay's toolbar and its modifier tray | [WindowToolbar/WindowToolbar.html](http://localhost:42071/apps/UserInterface/Default/WindowToolbar/WindowToolbar.html) |
+| `window-settings` | Each overlay's settings and its display and window picker | [WindowSettings/WindowSettings.html](http://localhost:42071/apps/UserInterface/Default/WindowSettings/WindowSettings.html) |
+| `browser-address-bar` | The web browser's address bar | [BrowserAddressBar/BrowserAddressBar.html](http://localhost:42071/apps/UserInterface/Default/BrowserAddressBar/BrowserAddressBar.html) |
+| `keyboard` | The [keyboard](/getting-started/keyboard) and its toolbar | [Keyboard/Keyboard.html](http://localhost:42071/apps/UserInterface/Default/Keyboard/Keyboard.html) |
+| `notification` | [Notifications](/settings/notifications) | [Notification/Notification.html](http://localhost:42071/apps/UserInterface/Default/Notification/Notification.html) |
+| `tooltip` | Hover tooltips | [Tooltip/Tooltip.html](http://localhost:42071/apps/UserInterface/Default/Tooltip/Tooltip.html) |
+| `setup` | The first-run setup wizard | [Setup/Setup.html](http://localhost:42071/apps/UserInterface/Default/Setup/Setup.html) |
+| `tutorial` | Interactive tutorial callout cards | [Tutorial/Tutorial.html](http://localhost:42071/apps/UserInterface/Default/Tutorial/Tutorial.html) |
