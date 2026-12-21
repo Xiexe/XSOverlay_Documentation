@@ -65,3 +65,45 @@ XSOverlay also exposes extra actions in SteamVR Input that are unbound by defaul
 - **Direct / Global Clicks** (`Left Click`, `Right Click`, `Middle Click`, `Right Click (Global)`, `Middle Click (Global)`): Bind dedicated buttons for clicks or cross-hand modifiers instead of using trigger chords.
 
 **Unified Controller Gestures** (under [Settings › General](/settings/general#unified-controller-gestures)) lets either controller click and scroll overlays without restricting gestures to the active pointing hand.
+
+## Controller overrides
+
+You can adjust the laser pointer's offset and angle for a controller by placing a JSON file in `[XSOverlay install]/SharedAssets/SteamVR/ControllerOverrides/`. The filename must match the controller name:
+
+| Controller | Filename |
+| --- | --- |
+| [HTC Vive](/getting-started/controls/htc-vive#laser-angle) | `vive_controller.json` |
+| [Valve Index](/getting-started/controls/valve-index) (Knuckles) | `knuckles.json` |
+| [Meta Quest / Oculus Touch](/getting-started/controls/meta-quest) | `oculus_touch.json` |
+| [Steam Frame](/getting-started/controls/steam-frame) | `frame_controller.json` |
+| [Windows Mixed Reality](/getting-started/controls/windows-mixed-reality) (Holographic) | `holographic_controller.json` |
+
+```json filename="<controller>.json" copy
+{
+  "useDevicePose": true,
+  "rotationDegrees": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "positionMeters": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}
+```
+
+### Parameters
+
+- **`useDevicePose`** (`bool`, default: `false`):
+  - `true`: apply offsets directly to the raw controller grip/device pose (ignores the SteamVR `"tip"` pose).
+  - `false`: apply offsets on top of the SteamVR render model's `"tip"` pose.
+- **`rotationDegrees`** (`{ x, y, z }`, default: `{ 0, 0, 0 }`): local rotation offset in degrees (Unity axes):
+  - `+x`: pitch down
+  - `+y`: yaw right
+  - `+z`: roll around forward
+- **`positionMeters`** (`{ x, y, z }`, default: `{ 0, 0, 0 }`): local position offset in meters:
+  - `+x`: right
+  - `+y`: up
+  - `+z`: forward
