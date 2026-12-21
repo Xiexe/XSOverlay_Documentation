@@ -1,0 +1,66 @@
+# UI Themes
+
+A theme restyles XSOverlay's UI with CSS, and can also remap icons or run a script. XSOverlay ships with `Default`, `2.0` (build 680), `504` (build 504) and `Soft Matte`. Pick one in [UI Theme](/settings/theme#ui-theme).
+
+## Theme Folders
+
+| Themes | Folder |
+| --- | --- |
+| Built in | `[XSOverlay install]/SharedAssets/Plugins/Themes/` |
+| Starter template | `[XSOverlay install]/SharedAssets/Plugins/ThemeTemplate/` |
+| Yours, on Windows | `%USERPROFILE%\AppData\LocalLow\Xiexe\XSOverlay\Themes\` |
+| Yours, on the Steam Frame | `~/.local/share/XSOverlay/Themes/` |
+
+- Each theme is a folder with a `theme.json` directly inside it.
+- A theme in your folder overrides a built-in theme with the same `id`.
+- If the selected theme is missing or invalid, XSOverlay falls back to `Default`.
+
+## Installing a Theme
+
+1. Place the theme folder inside your user themes folder (`Themes\MyTheme\theme.json`).
+2. Open Settings › Theme and select [Reload Theme](/settings/theme#reload-theme), or restart XSOverlay.
+3. Choose the theme in [UI Theme](/settings/theme#ui-theme). It applies immediately across all open surfaces.
+4. If the theme includes a `theme.js` script, keep [Allow Theme Scripts](/settings/theme#allow-theme-scripts) on to let it run. Turning it off still applies the theme's CSS and icon remaps.
+
+## Making a Theme
+
+Start from `[XSOverlay install]/SharedAssets/Plugins/ThemeTemplate/`. It isn't listed as a theme where it ships.
+
+1. Copy `ThemeTemplate` into your user themes folder and rename it.
+2. Update `id` and `name` in `theme.json`.
+3. Select [Reload Theme](/settings/theme#reload-theme), then pick your theme in [UI Theme](/settings/theme#ui-theme).
+4. Edit `shared.css` and `surfaces/*.css`, then select **Reload Theme** again to apply saved changes without restarting.
+
+```text
+MyTheme/
+├── theme.json
+├── shared.css
+├── surfaces/
+│   ├── wrist.css
+│   ├── settings.css
+│   ├── windowToolbar.css
+│   ├── windowSettings.css
+│   ├── browserAddressBar.css
+│   ├── keyboard.css
+│   ├── notification.css
+│   ├── tooltip.css
+│   ├── setup.css
+│   └── tutorial.css
+├── fonts/              # optional
+└── theme.js            # optional
+```
+
+Untouched, the template reproduces `Default` apart from `Default`'s MingCute icons. Built-in themes in `[XSOverlay install]/SharedAssets/Plugins/Themes/` (`Default`, `2.0`, `504`, `SoftMatte`) serve as full examples.
+
+- [Manifest & Surfaces](manifest): `theme.json` fields and surface keys.
+- [Styling](styling): cascade layers, `shared.css`, `surfaces/*.css` and motion hooks.
+- [Icons & Scripts](icons-and-scripts): custom icon fonts, SteamVR device icons and `theme.js`.
+
+## Previewing in a Web Browser
+
+While XSOverlay is running, it serves every UI surface on `http://localhost:42071` (`WebSocketPort + 1`). Opening any link from the [Surfaces table](manifest#surfaces) in a desktop browser connects automatically to XSOverlay's WebSocket server (`42070` by default) and shows your live active theme and settings.
+
+- Use browser DevTools to inspect selectors, `<html>` `data-*` attributes and live `:root` tokens.
+- Keep [Settings.html](http://localhost:42071/apps/UserInterface/Default/Settings/Settings.html) open in a second tab to switch **UI Theme**, toggle **Use Dark Theme**, change **Adaptive Color** or **Accent Color**, and click **Reload Theme** from the desktop.
+- Reloading updates every open browser tab and VR surface with cache busting (`?rev=N` and `Cache-Control: no-store`).
+- Theme files are served at `http://localhost:42071/themes/<Folder>/...`.

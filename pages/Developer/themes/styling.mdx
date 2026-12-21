@@ -1,0 +1,107 @@
+# Styling
+
+## Cascade Layers and Load Order
+
+Every surface uses the same CSS cascade layer order:
+
+```css
+@layer base, components, surface, theme;
+```
+
+Wrap all theme rules in `@layer theme { ... }`. Because `theme` sits above XSOverlay's built-in layers, plain selectors override the default UI without `!important`.
+
+Within `@layer theme`, each surface loads styles in this order:
+
+1. Generated icon remap styles from `theme.json`'s `icons` block
+2. `shared.css` (loaded on every surface)
+3. The matching surface file from `surfaces` in `theme.json`
+
+Rules in `surfaces/*.css` load last, so they override `shared.css` for that surface.
+
+## Editing `shared.css`
+
+In `ThemeTemplate`, `shared.css` starts with commented-out global overrides, followed by `:root` variables and shared component rules.
+
+### Global Overrides
+
+Uncomment any block at the top of `shared.css` to replace XSOverlay's defaults:
+
+| Block | Selectors / variables | What it overrides |
+| --- | --- | --- |
+| Font | `@font-face`, `html` | Replaces the UI font across every surface. |
+| Tones | `--theme-hi`, `--theme-mid`, `--theme-dark`, `--theme-contrasting`, `--theme-error`, `--theme-warning`, `--theme-confirm` | Replaces the dark and light palettes XSOverlay derives from user settings. |
+| Accent | `--theme-accent`, `--theme-accent-bright` | Replaces the user's accent color. |
+| Timing | `--animation-time` | Base duration for UI transitions (defaults to `150ms`). |
+
+- XSOverlay sets `--theme-*` inline on `:root`, so tone and accent overrides need `!important`.
+- Keep `:not([data-media-theme="true"])` on tone and accent selectors so [Use Media Theme](/settings/theme#use-media-theme) still colors the wrist from album art.
+- Recolor the whole UI through `--theme-*` rather than replacing `--my-*` with fixed colors, since text and icons colored directly by the app follow `--theme-*`.
+
+```css
+:root[data-color-scheme="dark"]:not([data-media-theme="true"]) {
+  --theme-hi: #40494D !important;
+  --theme-mid: #31393D !important;
+  --theme-dark: #2A2F32 !important;
+}
+```
+
+### Template `--my-*` Cascade
+
+Below the global overrides, `shared.css` layers three variable groups in `:root`:
+
+| Layer | Variables | What it controls |
+| --- | --- | --- |
+| Base roles | `--my-panel`, `--my-card`, `--my-raised`, `--my-text`, `--my-highlight`, `--my-highlight-width`, `--my-danger`, `--my-confirm`, `--my-shadow`, `--my-recess` | Maps each UI role to a tone; every later group inherits from these. |
+| Shared components | `--my-button-*`, `--my-icon-button-radius`, `--my-toggle-*`, `--my-slider-*`, `--my-dropdown-*`, `--my-settings-dropdown-radius` | Feeds the `.button`, `.button2`, `.toggle`, `.slider` and dropdown rules later in `shared.css`. |
+| Per-surface groups | `--my-<surface>-*`, `--my-key-*` | Feeds the rules in each `surfaces/*.css` file; smaller inner corners derive from each surface's main radius. |
+
+## Editing `surfaces/*.css`
+
+Each file in `surfaces/` starts with a comment listing that surface's main selectors, state classes and motion hooks, followed by `@layer theme` rules wired to `--my-*` variables from `shared.css`.
+
+Edit a surface file when you want layout, sizing, hover or animation changes specific to that surface.
+
+```css filename="surfaces/keyboard.css"
+@layer theme {
+  :root {
+    --kb-key-corner-radius: var(--my-key-radius);
+    --kb-key-outline-width: var(--my-key-highlight-width);
+    --kb-center-text-scale: var(--my-key-text-scale);
+    --kb-corner-text-scale: var(--my-key-corner-text-scale);
+  }
+}
+```
+
+## Root Attributes and Color Tokens
+
+XSOverlay sets these attributes on `<html>`:
+
+| Attribute | Value |
+| --- | --- |
+| `data-surface` | The surface key, such as `wrist` |
+| `data-color-scheme` | `dark` or `light`, from [Use Dark Theme](/settings/theme#use-dark-theme) |
+| `data-media-theme` | `true` while the [media theme](/settings/theme#use-media-theme) is applied |
+| `data-ui-theme` | The active theme's `id` |
+
+XSOverlay updates these color variables on `:root` live when settings or album art change:
+
+| Variable | Color |
+| --- | --- |
+| `--theme-hi`, `--theme-mid`, `--theme-dark` | Background tones, from lightest to darkest |
+| `--theme-contrasting` | Text: white on dark, black on light |
+| `--theme-accent`, `--theme-accent-bright` | The [Accent Color](/settings/theme#accent-color) and a brighter version of it |
+| `--theme-error`, `--theme-warning`, `--theme-confirm` | Status colors |
+| `--theme-adaptive` | [Adaptive Color](/settings/theme#adaptive-color), `0` – `1` |
+| `--media-contrast` | Text over album art, while the media theme is applied on the wrist |
+
+## Motion Hooks
+
+The pages expose hooks so a theme can change how elements animate:
+
+| Hook | Surface | What it does |
+| --- | --- | --- |
+| `--kb-key-press-mode: class` | `keyboard` | Replaces the built-in key press animation. A pressed key gets `.key-pressed` while held and `.key-releasing` for about 100 ms after release. |
+| `--settings-page-switch: sequence` | `settings` | Plays `fade-out` on the old page before `fade-in` on the new page. Redefine those keyframes, or set `animation-duration` on `.page-container` with `!important`. |
+| `.side-bar-selector` | `settings` | Sits behind the selected tab with `top` and `height` set inline. Give it a background and `top` transition for a sliding highlight. |
+| `.notification-opening`, `.notification-closing` | `notification` | Set on `#notification-popup-container` while opening and closing. Override the page's inline transitions with `!important`. |
+| `--notification-close: wait` | `notification` | Keeps the notification on screen until its close transitions finish. |
