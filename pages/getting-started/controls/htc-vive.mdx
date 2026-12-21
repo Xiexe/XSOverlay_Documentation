@@ -238,4 +238,20 @@ HTC Vive wands use the side grip buttons to toggle Layout Mode and grab overlays
 
 - **Mirrored trackpad halves**: On both hands, touching the **inner** half of the trackpad (toward your body) modifies trigger pulls to **Middle Click**, and touching the **outer** half modifies trigger pulls to **Right Click**.
 
+## Laser angle
+
+To adjust the Vive controller's laser angle or restore the previous angle, create or edit `vive_controller.json` in `[XSOverlay install]/SharedAssets/SteamVR/ControllerOverrides/`.
+
+To restore the old laser angle:
+
+```json filename="vive_controller.json" copy
+{
+  "useDevicePose": true,
+  "rotationDegrees": { "x": 40, "y": 0, "z": 0 },
+  "positionMeters": { "x": 0, "y": 0, "z": 0 }
+}
+```
+
+For all available parameters and other supported controllers, see [Controller overrides](/getting-started/controls#controller-overrides).
+
 See [Controls](/getting-started/controls) for all controller layouts and optional SteamVR actions.
