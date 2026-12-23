@@ -27,7 +27,7 @@ const sidebarRouteIcons: Record<string, ModifierIconName> = {
 }
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://xsoverlay.vercel.app').replace(/\/$/, '')
-const EMBED_IMAGE_URL = `${SITE_URL}/main_capsule.png`
+const EMBED_IMAGE_URL = `${SITE_URL}/appicon.png`
 const DEFAULT_DESCRIPTION = 'Documentation for XSOverlay.'
 
 const config: DocsThemeConfig = {
@@ -50,8 +50,8 @@ const config: DocsThemeConfig = {
           {
             url: EMBED_IMAGE_URL,
             secureUrl: EMBED_IMAGE_URL,
-            width: 1232,
-            height: 706,
+            width: 920,
+            height: 920,
             alt: 'XSOverlay',
             type: 'image/png',
           },
@@ -59,7 +59,7 @@ const config: DocsThemeConfig = {
         ...frontMatter.openGraph,
       },
       twitter: {
-        cardType: 'summary_large_image',
+        cardType: 'summary',
       },
     }
   },
