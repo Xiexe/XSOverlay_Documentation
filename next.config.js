@@ -24,7 +24,19 @@ const redirects = [
   ['/overlays', '/getting-started/overlays'],
 ]
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : 'https://xsoverlay.vercel.app')
+).replace(/\/$/, '')
+
 module.exports = withNextra({
+  env: {
+    NEXT_PUBLIC_SITE_URL: siteUrl,
+  },
   async redirects() {
     return redirects.map(([source, destination]) => ({ source, destination, permanent: true }))
   },

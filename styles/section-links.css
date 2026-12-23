@@ -1,0 +1,87 @@
+/* Feedback when clicking a heading's # permalink copies the section URL. */
+
+.subheading-anchor[data-copied='true'] {
+  opacity: 1;
+}
+
+.subheading-anchor[data-copied='true']::after {
+  --tw-content: '✓';
+  content: '✓';
+  color: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 39%);
+}
+
+html.dark .subheading-anchor[data-copied='true']::after {
+  color: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 55%);
+}
+
+.section-link-toast {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 0.9375rem;
+  border-radius: 0.625rem;
+  border: 1px solid hsl(var(--nextra-primary-hue) 25% 50% / 0.25);
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.12), 0 4px 10px -4px rgb(0 0 0 / 0.08);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.section-link-toast[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.dark .section-link-toast {
+  background: #171717;
+  color: #f3f4f6;
+  border-color: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 50% / 0.35);
+  box-shadow: 0 12px 28px -6px rgb(0 0 0 / 0.55), 0 4px 12px -4px rgb(0 0 0 / 0.4);
+}
+
+.section-link-toast-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  color: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 39%);
+}
+
+html.dark .section-link-toast-icon {
+  color: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 55%);
+}
+
+@media (max-width: 640px) {
+  .section-link-toast {
+    right: 50%;
+    bottom: 1rem;
+    transform: translate(50%, 0.5rem);
+  }
+
+  .section-link-toast[data-visible='true'] {
+    transform: translate(50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-link-toast {
+    transition: opacity 120ms ease;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 640px) {
+  .section-link-toast,
+  .section-link-toast[data-visible='true'] {
+    transform: translateX(50%);
+  }
+}
